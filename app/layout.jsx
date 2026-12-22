@@ -3,8 +3,8 @@ import "@fontsource-variable/plus-jakarta-sans/wght-italic.css";
 import "./globals.css";
 
 export const metadata = {
-  title: "PlayOn® — Creative Design Studio",
-  description: "Explore PlayOn’s brand identities, packaging, websites and motion design."
+  title: "FlyOn — Creative Design Studio",
+  description: "Explore FlyOn’s brand identities, packaging, websites and motion design."
 };
 export default function Layout({children}){
   return (
@@ -13,7 +13,9 @@ export default function Layout({children}){
         <script dangerouslySetInnerHTML={{__html: `
           (() => {
             let theme;
-            try { theme = localStorage.getItem("playon-theme"); } catch {}
+            try {
+              theme = localStorage.getItem("flyon-theme") ?? localStorage.getItem("playon-theme");
+            } catch {}
             if (theme !== "light" && theme !== "dark") {
               theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
             }

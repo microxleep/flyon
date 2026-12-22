@@ -191,8 +191,13 @@ const projects = [
 function Arrow({angle=0}){
  return <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" style={{transform:"rotate("+angle+"deg)"}} aria-hidden="true"><path d="M3 12H21M13 4L21 12 13 20"/></svg>
 }
-function Logo(){
- return <a href="#home" className="logo" aria-label="PlayOn home"><svg width="37" height="38" viewBox="0 0 40 40" fill="currentColor"><path d="M2 7Q2 2 7 5L25 17Q29 20 25 23L7 35Q2 38 2 33Z"/><path d="M16 5Q16 1 20 4L38 17Q42 20 38 23L20 36Q16 39 16 35V32L30 22Q33 20 30 18L16 8Z"/></svg>PlayOn<sup>®</sup></a>
+function Logo() {
+  return (
+    <a href="#home" className="logo" aria-label="FlyOn home">
+      <span className="logo-mark" aria-hidden="true"/>
+      <span>FlyOn</span>
+    </a>
+  );
 }
 function ThemeToggle() {
   const activeTransition = useRef(null);
@@ -204,7 +209,7 @@ function ThemeToggle() {
     const next = root.dataset.theme === "dark" ? "light" : "dark";
     const applyTheme = () => {
       root.dataset.theme = next;
-      try { localStorage.setItem("playon-theme", next); } catch {}
+      try { localStorage.setItem("flyon-theme", next); } catch {}
     };
 
     if (!document.startViewTransition || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -301,7 +306,7 @@ export default function Home(){
      <span className="hero-title-line">We love to play</span><br/>
      <span className="hero-highlight-line" aria-hidden="true">with <RotatingHighlight/></span>
    </h1>
-   <p>PlayOn is a creative studio crafting bold visual identities, packaging, and digital experiences for ambitious brands.</p>
+   <p>FlyOn is a creative studio crafting bold visual identities, packaging, and digital experiences for ambitious brands.</p>
    <div className="hero-actions flex gap-3"><a className="btn btn-primary" href="#contact">Let’s talk <Arrow angle={-45}/></a><a className="btn outlineBtn" href="#work">See our work <Arrow angle={90}/></a></div>
   </section>
   <div className="ticker" aria-hidden="true" data-reveal="0">{[0,1].map(i=><div key={i}>{services.map(([t])=><span key={t}>{t}<b>✳</b></span>)}</div>)}</div>
@@ -317,12 +322,12 @@ export default function Home(){
    {services.map(([t,d],i)=><details key={t} data-reveal={Math.min(i + 2, 4)}><summary>{t}</summary><p>{d}</p></details>)}
   </section>
   <section id="about" className="blockSection">
-   <div className="label" data-reveal="0">03 / About PlayOn</div><h2 data-reveal="1">Play is our process.</h2>
+   <div className="label" data-reveal="0">03 / About FlyOn</div><h2 data-reveal="1">Play is our process.</h2>
    <p className="max-w-3xl text-xl md:text-3xl" data-reveal="2">We’re a creative design studio working with founders and marketing teams. We start with a conversation, explore ideas through sketches and prototypes, then test them where people will see them — on a shelf, on a screen, or out in the street.</p>
   </section>
  </main>
  <footer className="blockSection" id="contact"><div className="label" data-reveal="0">04 / Contact</div><h2 data-reveal="1">Let’s talk.</h2>
- <a className="btn btn-primary" data-reveal="2" href="mailto:hello@playon.studio">hello@playon.studio <Arrow angle={-45}/></a>
+ <a className="btn btn-primary" data-reveal="2" href="mailto:hello@flyon.studio">hello@flyon.studio <Arrow angle={-45}/></a>
  <div className="mt-24 flex justify-between items-center" data-reveal="3"><Logo/><a className="flex gap-2" href="#home">Back to top <Arrow angle={-90}/></a></div></footer>
  <dialog ref={dialog} aria-label={projects[active][0]} onClick={e=>{if(e.target===dialog.current)dialog.current.close()}}>
  <article><Artwork id={active}/><div className="p-7"><h3 className="text-3xl font-bold mb-3">{projects[active][0]}</h3>{projects[active][2]}</div>
