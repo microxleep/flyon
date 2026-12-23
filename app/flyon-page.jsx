@@ -2,7 +2,7 @@
 import {useState,useRef,useEffect,useLayoutEffect} from "react";
 import {flushSync} from "react-dom";
 import Link from "next/link";
-import {ArrowLeft,ArrowUp,ArrowUpRight,Asterisk,Menu,Minus,Moon,Palette,Plus,Sun,Telescope,Unplug,X} from "lucide-react";
+import {ArrowUp,ArrowUpRight,Asterisk,House,LayoutGrid,Menu,Minus,Moon,Palette,Plus,Sun,Telescope,Unplug,X} from "lucide-react";
 
 const highlights = [
   "creativity",
@@ -12,6 +12,8 @@ const highlights = [
   "imagination",
   "possibilities",
 ];
+
+const LIGHTBOX_DURATION=800;
 
 function useHeroGlow() {
   const motion = useRef({x: 0, y: 0, targetX: 0, targetY: 0, frame: 0});
@@ -193,7 +195,8 @@ const projects = [
   ["Stillform","Packaging Design · Brand Identity","A concept for a daily skincare range with minimal typography, earthy colors and sculptural packaging."],
   ["Fieldnote","Web Design · Art Direction","An editorial website concept that uses a flexible layout and expressive color to present stories about the outdoors."],
   ["Kinetic","Motion Design · Brand Identity","A concept for a movement studio with an energetic wordmark, rhythmic patterns and a bold digital identity."],
-  ["Goodday","Art Direction · Packaging Design","A playful campaign concept for a morning coffee brand, built around warm colors and optimistic typography."]
+  ["Goodday","Art Direction · Packaging Design","A playful campaign concept for a morning coffee brand, built around warm colors and optimistic typography."],
+  ["Tideway","Web Design · Brand Identity","A coastal travel concept with a flowing visual identity, ocean-inspired colors and a simple digital journey for discovering new destinations."]
 ];
 function Logo({href="#home"}) {
   return (
@@ -301,20 +304,41 @@ function Artwork({id}){
   case 7:
     content=<div className="goodday-poster"><span>good<br/>day.</span><small>GOOD COFFEE, GOOD DAYS.</small><i/></div>;
     break;
+  case 8:
+    content=<div className="tideway-card"><div className="tideway-mark"><i/><i/><i/></div><strong>tideway</strong><small>FOLLOW THE COAST.</small></div>;
+    break;
   default:
     content=projects[id][0];
  }
  return <div className={"art art"+id} aria-hidden="true">{content}</div>;
 }
+function ServiceAccordion({title,description,index,open,onToggle}){
+ const panelId=`service-panel-${index}`;
+
+ return <div className="service-item" data-reveal={Math.min(index+2,4)}>
+  <button type="button" className="service-trigger" aria-expanded={open} aria-controls={panelId} onClick={onToggle}>
+   <span>{title}</span>
+   <span className="service-indicator" aria-hidden="true">
+    <Plus className="service-expand"/>
+    <Minus className="service-collapse"/>
+   </span>
+  </button>
+  <div id={panelId} className="service-panel" aria-hidden={!open}>
+   <div className="service-panel-inner"><p>{description}</p></div>
+  </div>
+ </div>;
+}
 export default function FlyOnPage({allProjects=false}){
  const [menu,setMenu]=useState(false),[active,setActive]=useState(0);
  const [activeSection,setActiveSection]=useState(allProjects?"#work":"");
  const [selectedCategory,setSelectedCategory]=useState(null);
+ const [openService,setOpenService]=useState(null);
  const dialog=useRef(null);
+ const lightboxCloseTimer=useRef(null);
  const navRef=useRef(null);
  const workGrid=useRef(null);
  const workTransition=useRef(null);
- const visibleProjects=allProjects?projects:projects.slice(0,4);
+ const visibleProjects=allProjects?projects:projects.slice(0,6);
  const {updateHeroGlow,hideHeroGlow}=useHeroGlow();
  useScrollReveal();
  useEffect(()=>{
@@ -393,6 +417,31 @@ export default function FlyOnPage({allProjects=false}){
    transition?.skipTransition();
    if(transition) delete document.documentElement.dataset.workFilterTransition;
  },[]);
+ useEffect(()=>()=>window.clearTimeout(lightboxCloseTimer.current),[]);
+ const openProject=(index)=>{
+   const modal=dialog.current;
+   if(modal.open) return;
+
+   flushSync(()=>setActive(index));
+   modal.showModal();
+   modal.getBoundingClientRect();
+   modal.dataset.visible="true";
+ };
+ const closeProject=()=>{
+   const modal=dialog.current;
+   if(!modal.open || lightboxCloseTimer.current!==null) return;
+
+   delete modal.dataset.visible;
+   if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+     modal.close();
+     return;
+   }
+
+   lightboxCloseTimer.current=window.setTimeout(()=>{
+     lightboxCloseTimer.current=null;
+     if(modal.open) modal.close();
+   },LIGHTBOX_DURATION);
+ };
  const selectCategory=(category)=>{
    if(category===selectedCategory && !workTransition.current) return;
    if(!document.startViewTransition || window.matchMedia("(prefers-reduced-motion: reduce)").matches){
@@ -459,10 +508,10 @@ export default function FlyOnPage({allProjects=false}){
   </>}
   <section id="work" className="blockSection">
    {allProjects? <>
-    <Link className="projects-back" href="/#work" data-reveal="0"><ArrowLeft size={19} strokeWidth={1.9} aria-hidden="true"/>Back to home</Link>
-    <h1 data-reveal="1">All projects</h1>
+    <Link className="projects-back" href="/#work" data-reveal="0"><House size={19} strokeWidth={1.9} aria-hidden="true"/>Back</Link>
+    <h1 data-reveal="1">What we've done</h1>
    </>: <>
-    <div className="label" data-reveal="0">01 / Selected work</div><h2 data-reveal="1">Explore our work</h2>
+    <div className="label" data-reveal="0"><span className="section-number">01</span> / Selected work</div><h2 data-reveal="1">Explore our work</h2>
    </>}
    <div className="work-filters" role="group" aria-label="Filter work by service" data-reveal="2">
     {[null,...services.map(([title])=>title)].map(category=><button
@@ -472,28 +521,35 @@ export default function FlyOnPage({allProjects=false}){
       onClick={()=>selectCategory(category)}
     >{category ?? "All work"}</button>)}
    </div>
-   <div ref={workGrid} className="grid md:grid-cols-2 gap-x-6 gap-y-12">{visibleProjects.map(([title,type],i)=>
-    <button key={title} className="work-project text-left" style={{"--project-transition-name":`work-project-${i}`}} hidden={selectedCategory!==null && !type.split(" · ").includes(selectedCategory)} data-reveal={i % 2 === 0 ? "2" : "3"} onClick={()=>{setActive(i);dialog.current.showModal()}}>
-     <Artwork id={i}/><div className="flex justify-between items-center mt-4 text-2xl font-bold">{title}<ArrowUpRight size={19} strokeWidth={1.9} aria-hidden="true"/></div><p>{type}</p>
+   <div ref={workGrid} className="grid md:grid-cols-2 gap-4 work-gallery-grid">{visibleProjects.map(([title,type,description],i)=>
+    <button key={title} className="work-project text-left" style={{"--project-transition-name":`work-project-${i}`}} aria-label={`${title} ${type}`} hidden={selectedCategory!==null && !type.split(" · ").includes(selectedCategory)} data-reveal={i % 2 === 0 ? "2" : "3"} onClick={()=>openProject(i)}>
+     <Artwork id={i}/>
+     <div className="project-card-overlay">
+      <span className="project-card-icon"><Plus size={24} strokeWidth={1.9} aria-hidden="true"/></span>
+      <div className="project-card-content">
+       <span className="project-card-title">{title}</span>
+       <div className="project-card-description" aria-hidden="true"><div><p>{description}</p></div></div>
+      </div>
+     </div>
     </button>)}</div>
-   {!allProjects && <div className="work-more" data-reveal="2"><Link className="btn" href="/projects">See all projects <ArrowUpRight size={19} strokeWidth={1.9} aria-hidden="true"/></Link></div>}
+   {!allProjects && <div className="work-more" data-reveal="2"><Link className="btn" href="/projects">See all projects <LayoutGrid size={19} strokeWidth={1.9} aria-hidden="true"/></Link></div>}
   </section>
   {!allProjects && <>
   <section id="services" className="blockSection bg-secondary">
-   <div className="label" data-reveal="0">02 / Services</div><h2 data-reveal="1">What we do</h2>
-   {services.map(([t,d],i)=><details key={t} data-reveal={Math.min(i + 2, 4)}><summary>{t}<Plus className="service-expand" aria-hidden="true"/><Minus className="service-collapse" aria-hidden="true"/></summary><p>{d}</p></details>)}
+   <div className="label" data-reveal="0"><span className="section-number">02</span> / Services</div><h2 data-reveal="1">What we do</h2>
+   {services.map(([t,d],i)=><ServiceAccordion key={t} title={t} description={d} index={i} open={openService===i} onToggle={()=>setOpenService(current=>current===i?null:i)}/>)}
   </section>
   <section id="about" className="blockSection">
-   <div className="label" data-reveal="0">03 / About FlyOn</div><h2 data-reveal="1">Play is our process</h2>
+   <div className="label" data-reveal="0"><span className="section-number">03</span> / About FlyOn</div><h2 data-reveal="1">Play is our process</h2>
    <p className="max-w-3xl text-xl md:text-3xl" data-reveal="2">We’re a creative design studio working with founders and marketing teams. We start with a conversation, explore ideas through sketches and prototypes, then test them where people will see them — on a shelf, on a screen, or out in the street.</p>
   </section>
   </>}
  </main>
- <footer className="blockSection" id="contact"><div className="label" data-reveal="0">04 / Contact</div><h2 data-reveal="1">Let’s talk</h2>
+ <footer className="blockSection" id="contact"><div className="label" data-reveal="0"><span className="section-number">04</span> / Contact</div><h2 data-reveal="1">Let’s talk</h2>
  <a className="btn btn-primary" data-reveal="2" href="mailto:hello@flyon.studio">hello@flyon.studio <ArrowUpRight size={19} strokeWidth={1.9} aria-hidden="true"/></a>
  <div className="mt-24 flex justify-between items-center" data-reveal="3"><Logo href={allProjects?"/#home":"#home"}/><a className="flex gap-2" href={allProjects?"#work":"#home"}>Back to top <ArrowUp size={19} strokeWidth={1.9} aria-hidden="true"/></a></div></footer>
- <dialog ref={dialog} aria-label={projects[active][0]} onClick={e=>{if(e.target===dialog.current)dialog.current.close()}}>
+ <dialog ref={dialog} style={{"--lightbox-duration":`${LIGHTBOX_DURATION}ms`}} aria-label={projects[active][0]} onCancel={e=>{e.preventDefault();closeProject()}} onClick={e=>{if(e.target===dialog.current)closeProject()}}>
  <article><Artwork id={active}/><div className="p-7"><h3 className="text-3xl font-bold mb-3">{projects[active][0]}</h3>{projects[active][2]}</div>
- <button className="absolute top-4 right-4 rounded-full bg-card size-10 grid place-items-center" aria-label="Close project" onClick={()=>dialog.current.close()}><X size={24} strokeWidth={1.9} aria-hidden="true"/></button></article></dialog>
+ <button className="absolute top-4 right-4 rounded-full bg-card size-10 grid place-items-center" aria-label="Close project" onClick={closeProject}><X size={24} strokeWidth={1.9} aria-hidden="true"/></button></article></dialog>
  </>
 }
