@@ -1,6 +1,7 @@
 import "@fontsource-variable/plus-jakarta-sans";
 import "@fontsource-variable/plus-jakarta-sans/wght-italic.css";
 import "./globals.css";
+import PageScrollbar from "./page-scrollbar";
 
 export const metadata = {
   title: "FlyOn — Creative Design Studio",
@@ -23,7 +24,7 @@ export default function Layout({children}){
           })();
         `}} />
       </head>
-      <body>{children}</body>
+      <body>{children}<PageScrollbar/></body>
     </html>
   );
 }

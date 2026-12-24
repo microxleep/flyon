@@ -129,6 +129,7 @@ const services = [
 const projects = [
   {
     title: "Orbit", client: "Orbit", year: 2012,
+    resultLabel: "pertaminastorage…",
     services: ["Brand Identity"],
     description: "A ribbed ring becomes a moving letter O for Orbit, an electronic music discovery platform. Its grooves echo the texture of a vinyl record, giving the identity a tactile quality that carries across album sleeves, posters, and digital screens.\n\nThe ring stretches, rotates, and changes scale as it moves between layouts, while a restrained palette of black and violet keeps the artwork recognizable. On the platform, clear typography and a modular grid give new releases, artist profiles, and curated playlists room to breathe. Each format uses the same visual elements at a different pace, from quiet moments in the interface to bold, full-frame campaign graphics.",
   },
@@ -450,7 +451,7 @@ export default function FlyOnPage({allProjects=false}){
    modal.removeAttribute("data-gallery-hover-ready");
    modal.removeAttribute("data-details-view");
    modal.showModal();
-   modal.scrollTop=0;
+   modal.scrollTo({top:0,left:0,behavior:"instant"});
    modal.getBoundingClientRect();
    modal.dataset.visible="true";
  };
@@ -622,7 +623,7 @@ export default function FlyOnPage({allProjects=false}){
  }}>
  <article>
   <div className="lightbox-close-anchor">
-   <button className="lightbox-close absolute top-4 right-4 rounded-full size-10 grid place-items-center" aria-label="Close project" onClick={closeProject}><X size={24} strokeWidth={1.9} aria-hidden="true"/></button>
+   <button className="lightbox-close absolute top-4 right-4 rounded-full grid place-items-center" aria-label="Close project" onClick={closeProject}><X size={18} strokeWidth={1.9} aria-hidden="true"/></button>
   </div>
   <div className="lightbox-gallery" role="group" aria-label="Project images" onPointerMove={event=>{
    if(event.pointerType!=="touch") dialog.current.toggleAttribute("data-gallery-hover-ready",true);
@@ -634,8 +635,8 @@ export default function FlyOnPage({allProjects=false}){
     {slideCount>1 && <div className="lightbox-slide" aria-hidden="true"><Artwork id={active}/></div>}
    </div>
    {slideCount>1 && <>
-    <button type="button" className="lightbox-nav lightbox-prev size-10" aria-label="Previous image" onClick={()=>changeSlide(-1)}><ChevronLeft size={24} strokeWidth={1.9} aria-hidden="true"/></button>
-    <button type="button" className="lightbox-nav lightbox-next size-10" aria-label="Next image" onClick={()=>changeSlide(1)}><ChevronRight size={24} strokeWidth={1.9} aria-hidden="true"/></button>
+    <button type="button" className="lightbox-nav lightbox-prev" aria-label="Previous image" onClick={()=>changeSlide(-1)}><ChevronLeft size={18} strokeWidth={1.9} aria-hidden="true"/></button>
+    <button type="button" className="lightbox-nav lightbox-next" aria-label="Next image" onClick={()=>changeSlide(1)}><ChevronRight size={18} strokeWidth={1.9} aria-hidden="true"/></button>
     <span className="lightbox-count" aria-live="polite">{activeSlide+1} / {slideCount}</span>
    </>}
    <button type="button" className="lightbox-scroll-hint" data-visible={showScrollHint} aria-hidden={!showScrollHint} tabIndex={showScrollHint?0:-1} onClick={scrollToProjectDetails}>Detail <ChevronDown size={16} strokeWidth={2} aria-hidden="true"/></button>
@@ -649,7 +650,7 @@ export default function FlyOnPage({allProjects=false}){
     <div><dt>Client</dt><dd>{activeProject.client || "—"}</dd></div>
     <div><dt>Service</dt><dd className="lightbox-service-list">{activeProject.services.map(service=><span key={service}>{service}</span>)}</dd></div>
     <div><dt>Year</dt><dd>{activeProject.year || "—"}</dd></div>
-    <div><dt>Visit</dt><dd>{activeProject.resultUrl ? <a href={activeProject.resultUrl} target="_blank" rel="noopener noreferrer">{formatVisitLabel(activeProject.resultUrl)}</a> : <span className="lightbox-placeholder">—</span>}</dd></div>
+    <div><dt>Visit</dt><dd>{activeProject.resultUrl ? <a href={activeProject.resultUrl} target="_blank" rel="noopener noreferrer">{activeProject.resultLabel ?? formatVisitLabel(activeProject.resultUrl)}</a> : <span className="lightbox-placeholder">—</span>}</dd></div>
    </dl>
   </div>
  </article></dialog>
