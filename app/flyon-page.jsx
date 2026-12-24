@@ -2,7 +2,8 @@
 import {useState,useRef,useEffect,useLayoutEffect} from "react";
 import {flushSync} from "react-dom";
 import Link from "next/link";
-import {ArrowUp,ArrowUpRight,Asterisk,House,LayoutGrid,Menu,Minus,Moon,Palette,Plus,Sun,Telescope,Unplug,X} from "lucide-react";
+import HeroParticles from "./hero-particles";
+import {ArrowUp,ArrowUpRight,Asterisk,ChevronDown,ChevronLeft,ChevronRight,House,LayoutGrid,Menu,Minus,Moon,Palette,Plus,Sun,Telescope,Unplug,X} from "lucide-react";
 
 const highlights = [
   "creativity",
@@ -14,69 +15,7 @@ const highlights = [
 ];
 
 const LIGHTBOX_DURATION=800;
-
-function useHeroGlow() {
-  const motion = useRef({x: 0, y: 0, targetX: 0, targetY: 0, frame: 0});
-
-  useEffect(() => {
-    const glow = motion.current;
-    return () => {
-      window.cancelAnimationFrame(glow.frame);
-      glow.frame = 0;
-    };
-  }, []);
-
-  const updateHeroGlow = (event) => {
-    if (event.pointerType === "touch" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    const hero = event.currentTarget;
-    const bounds = hero.getBoundingClientRect();
-    const glow = motion.current;
-    glow.targetX = event.clientX - bounds.left;
-    glow.targetY = event.clientY - bounds.top;
-
-    const writePosition = () => {
-      hero.style.setProperty("--glow-x", `${glow.x}px`);
-      hero.style.setProperty("--glow-y", `${glow.y}px`);
-    };
-
-    if (!hero.hasAttribute("data-glow-active")) {
-      glow.x = glow.targetX;
-      glow.y = glow.targetY;
-      writePosition();
-      hero.dataset.glowActive = "true";
-      return;
-    }
-    if (glow.frame) return;
-
-    let lastTime = performance.now();
-    const followCursor = (time) => {
-      const smoothing = 1 - Math.exp(-Math.max(0, time - lastTime) / 100);
-      lastTime = time;
-      glow.x += (glow.targetX - glow.x) * smoothing;
-      glow.y += (glow.targetY - glow.y) * smoothing;
-
-      if (Math.hypot(glow.targetX - glow.x, glow.targetY - glow.y) < 0.5) {
-        glow.x = glow.targetX;
-        glow.y = glow.targetY;
-        glow.frame = 0;
-      } else {
-        glow.frame = window.requestAnimationFrame(followCursor);
-      }
-      writePosition();
-    };
-
-    glow.frame = window.requestAnimationFrame(followCursor);
-  };
-
-  const hideHeroGlow = (event) => {
-    window.cancelAnimationFrame(motion.current.frame);
-    motion.current.frame = 0;
-    event.currentTarget.removeAttribute("data-glow-active");
-  };
-
-  return {updateHeroGlow, hideHeroGlow};
-}
+const DETAIL_SCROLL_DURATION=800;
 
 function useScrollReveal() {
   useLayoutEffect(() => {
@@ -188,16 +127,68 @@ const services = [
   ["Art Direction","We shape campaign concepts, plan shoots and direct photography and illustration across print and digital."],
 ];
 const projects = [
-  ["Orbit","Brand Identity · Motion Design","A ribbed ring becomes a moving letter O for an electronic music platform. Its grooves echo the texture of a vinyl record."],
-  ["Mello","Packaging Design · Art Direction","Soft lettering and juicy color pairings distinguish flavors for a sparkling fruit drink. A single oversized wordmark wraps each can."],
-  ["Forma","Web Design · Brand Identity","A modular grid for an architecture practice lets each building set the pace of the page. The geometric symbol echoes its concrete facades."],
-  ["Sunny Side","Brand Identity · Art Direction","A bright, rounded sun doubles as a flower for a neighborhood brunch spot. It travels from the window sign to takeaway cups and menus."],
-  ["Stillform","Packaging Design · Brand Identity","A concept for a daily skincare range with minimal typography, earthy colors and sculptural packaging."],
-  ["Fieldnote","Web Design · Art Direction","An editorial website concept that uses a flexible layout and expressive color to present stories about the outdoors."],
-  ["Kinetic","Motion Design · Brand Identity","A concept for a movement studio with an energetic wordmark, rhythmic patterns and a bold digital identity."],
-  ["Goodday","Art Direction · Packaging Design","A playful campaign concept for a morning coffee brand, built around warm colors and optimistic typography."],
-  ["Tideway","Web Design · Brand Identity","A coastal travel concept with a flowing visual identity, ocean-inspired colors and a simple digital journey for discovering new destinations."]
+  {
+    title: "Orbit", client: "Orbit", year: 2012,
+    services: ["Brand Identity"],
+    description: "A ribbed ring becomes a moving letter O for Orbit, an electronic music discovery platform. Its grooves echo the texture of a vinyl record, giving the identity a tactile quality that carries across album sleeves, posters, and digital screens.\n\nThe ring stretches, rotates, and changes scale as it moves between layouts, while a restrained palette of black and violet keeps the artwork recognizable. On the platform, clear typography and a modular grid give new releases, artist profiles, and curated playlists room to breathe. Each format uses the same visual elements at a different pace, from quiet moments in the interface to bold, full-frame campaign graphics.",
+  },
+  {
+    title: "Mello", client: "Mello", year: 2021, resultUrl: "https://example.com",
+    services: ["Packaging Design"],
+    description: "Soft lettering and juicy color pairings distinguish the flavors of Mello, a sparkling fruit drink. A single oversized wordmark wraps each can, framed by peach, lemon, or berry tones. The flavor name sits just below the wordmark so it stays easy to spot when several cans are lined up on a shelf.\n\nEach flavor has a darker accent for small print and a lighter shade for photography backdrops. On multipacks and display cards, the cans can be arranged in alternating colors, with the repeated wordmark tying the range together.",
+  },
+  {
+    title: "Forma", client: "Forma", year: 2022, resultUrl: "https://example.com",
+    services: ["Web Design"],
+    description: "A modular grid for Forma, an architecture practice, lets each building set the pace of the page. The geometric symbol echoes its concrete facades, and the muted palette gives materials and natural light room to stand out. Wide photographs establish the scale of a project before tighter crops show the details.\n\nEach case study uses the same framework for plans, captions, and project notes. On smaller screens, the page follows a simple sequence from the opening image to the site plan and material studies, with project credits grouped at the end.",
+  },
+  {
+    title: "Sunny Side", client: "Sunny Side", year: 2023, resultUrl: "https://example.com",
+    services: ["Brand Identity"],
+    description: "A bright, rounded sun doubles as a flower for Sunny Side, a neighborhood brunch spot. It travels from the window sign to takeaway cups and menus, pairing with wide lettering and a palette of butter yellow and leafy green. The mark stays recognizable even when it is printed in a single color.\n\nMenus use the flower to mark seasonal specials, and takeaway stickers crop it into loose patterns. On social posts, a large type treatment makes the rotating dishes easy to read over close-up photographs from the kitchen.",
+  },
+  {
+    title: "Stillform", client: "Stillform", year: 2024, resultUrl: "https://example.com",
+    services: ["Packaging Design"],
+    description: "Stillform is a concept for a daily skincare range with minimal typography, earthy colors, and sculptural packaging. The bottles share a simple silhouette, while subtle changes in tone distinguish the cleanser, moisturizer, and body wash. Product names and step numbers sit in the same position on every label.\n\nThe cartons carry that layout forward, with space for ingredients and directions on the back. In product photographs, soft side lighting picks out the curved shoulders of the bottles, and a warm, matte backdrop keeps the focus on the packaging.",
+  },
+  {
+    title: "Fieldnote", client: "Fieldnote", year: 2022, resultUrl: "https://example.com",
+    services: ["Web Design"],
+    description: "Fieldnote is an editorial website concept for stories about the outdoors. A flexible grid gives photo essays, route notes, and interviews different amounts of space on the home page. Strong color blocks mark new sections, while a quieter palette carries through the longer articles.\n\nArticle pages make room for maps and practical notes alongside the main story. On mobile, captions stay close to their photographs, and compact topic labels make it easy to find related pieces about fieldcraft, local trails, and the people who spend time on them.",
+  },
+  {
+    title: "Kinetic", client: "Kinetic", year: 2023, resultUrl: "https://example.com",
+    services: ["Motion Design"],
+    description: "Kinetic is a concept for a movement studio with an energetic wordmark and a bold digital identity. The lettering leans forward, and diagonal lines repeat at different intervals behind it. High-contrast colors keep the composition sharp in class announcements, timetable graphics, and short video clips.\n\nIn motion, the lines stretch and settle as the wordmark comes into focus. Short loops suit individual class announcements, while longer sequences leave enough time for schedules and instructor names to be read. The same frames can be used as stills for printed signs and posters.",
+  },
+  {
+    title: "Goodday", client: "Goodday", year: 2024, resultUrl: "https://example.com",
+    services: ["Art Direction"],
+    description: "Goodday is a playful campaign concept for a morning coffee brand. Warm orange and cream set the tone, and the oversized wordmark sits alongside a sunburst that can expand to fill a poster. Short headlines and close-up photographs show familiar morning moments, from the first pour to coffee on the go.\n\nThe campaign applies the same palette and type to counter cards, cup sleeves, and social posts. Each format leaves a clear spot for the featured drink or offer, so the artwork can be updated as the menu changes.",
+  },
+  {
+    title: "Tideway", client: "Tideway", year: 2025, resultUrl: "https://example.com",
+    services: ["Web Design"],
+    description: "Tideway is a coastal travel concept with a flowing visual identity and ocean-inspired colors. A wave motif guides the eye between destination photographs, town names, and short itinerary notes. The main browse page groups trips by coast and makes the key information easy to scan.\n\nEach destination page brings maps, photographs, and travel details into one place. On mobile, the shoreline imagery gives way to concise sections for getting there, choosing a route, and finding places to stop, making the guide useful while someone is already on the move.",
+  },
 ];
+const projectGalleryImages={
+ Orbit:[
+  {src:"/orbit-album.webp",alt:"Orbit vinyl record and album sleeve mockup"},
+  {src:"/orbit-poster.webp",alt:"Orbit campaign poster mockups"},
+  {src:"/orbit-digital.webp",alt:"Orbit music platform on a laptop and mobile phone"}
+ ]
+};
+function formatVisitLabel(url) {
+  if (url.length <= 32) return url;
+
+  try {
+    return new URL(url).hostname || url;
+  } catch {
+    return url;
+  }
+}
 function Logo({href="#home"}) {
   return (
     <a href={href} className="logo" aria-label="FlyOn home">
@@ -308,7 +299,7 @@ function Artwork({id}){
     content=<div className="tideway-card"><div className="tideway-mark"><i/><i/><i/></div><strong>tideway</strong><small>FOLLOW THE COAST.</small></div>;
     break;
   default:
-    content=projects[id][0];
+    content=projects[id].title;
  }
  return <div className={"art art"+id} aria-hidden="true">{content}</div>;
 }
@@ -333,13 +324,20 @@ export default function FlyOnPage({allProjects=false}){
  const [activeSection,setActiveSection]=useState(allProjects?"#work":"");
  const [selectedCategory,setSelectedCategory]=useState(null);
  const [openService,setOpenService]=useState(null);
+ const [slidePosition,setSlidePosition]=useState(0);
+ const [showScrollHint,setShowScrollHint]=useState(false);
  const dialog=useRef(null);
+ const projectDetails=useRef(null);
+ const detailScrollFrame=useRef(0);
  const lightboxCloseTimer=useRef(null);
  const navRef=useRef(null);
  const workGrid=useRef(null);
  const workTransition=useRef(null);
  const visibleProjects=allProjects?projects:projects.slice(0,6);
- const {updateHeroGlow,hideHeroGlow}=useHeroGlow();
+ const activeProject=projects[active];
+ const galleryImages=projectGalleryImages[activeProject.title]??[];
+ const slideCount=galleryImages.length+1;
+ const activeSlide=(slidePosition+slideCount)%slideCount;
  useScrollReveal();
  useEffect(()=>{
    const close=e=>{if(e.key==="Escape")setMenu(false)};
@@ -417,20 +415,92 @@ export default function FlyOnPage({allProjects=false}){
    transition?.skipTransition();
    if(transition) delete document.documentElement.dataset.workFilterTransition;
  },[]);
- useEffect(()=>()=>window.clearTimeout(lightboxCloseTimer.current),[]);
+ useEffect(()=>()=>{
+   window.clearTimeout(lightboxCloseTimer.current);
+   window.cancelAnimationFrame(detailScrollFrame.current);
+ },[]);
+ useEffect(()=>{
+   const modal=dialog.current;
+   const details=projectDetails.current;
+   const updateScrollHint=()=>{
+     const scrollEnd=modal.scrollHeight-modal.clientHeight;
+     const detailsStart=Math.min(details.offsetTop,scrollEnd);
+     const scrollTop=modal.scrollTop;
+     modal.toggleAttribute("data-details-view",scrollTop>2 && scrollTop>=detailsStart-2);
+     setShowScrollHint(scrollEnd-scrollTop>2);
+   };
+   const observer=new ResizeObserver(updateScrollHint);
+   observer.observe(modal);
+   observer.observe(details);
+   modal.addEventListener("scroll",updateScrollHint,{passive:true});
+   updateScrollHint();
+   return ()=>{
+     observer.disconnect();
+     modal.removeEventListener("scroll",updateScrollHint);
+   };
+ },[]);
  const openProject=(index)=>{
    const modal=dialog.current;
    if(modal.open) return;
 
-   flushSync(()=>setActive(index));
+   flushSync(()=>{
+     setActive(index);
+     setSlidePosition(0);
+   });
+   modal.removeAttribute("data-gallery-hover-ready");
+   modal.removeAttribute("data-details-view");
    modal.showModal();
+   modal.scrollTop=0;
    modal.getBoundingClientRect();
    modal.dataset.visible="true";
+ };
+ const changeSlide=(direction)=>{
+   const reducedMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+   setSlidePosition(current=>{
+     const next=current+direction;
+     return reducedMotion?(next+slideCount)%slideCount:Math.max(-1,Math.min(slideCount,next));
+   });
+ };
+ const settleWrappedSlide=(event)=>{
+   const track=event.currentTarget;
+   if(event.target!==track || event.propertyName!=="transform" || slidePosition===activeSlide) return;
+
+   // The end clone matches the real slide, so repositioning is invisible.
+   track.style.transition="none";
+   flushSync(()=>setSlidePosition(activeSlide));
+   track.getBoundingClientRect();
+   track.style.removeProperty("transition");
+ };
+ const cancelDetailScroll=()=>{
+   window.cancelAnimationFrame(detailScrollFrame.current);
+   detailScrollFrame.current=0;
+ };
+ const scrollToProjectDetails=()=>{
+   cancelDetailScroll();
+   const modal=dialog.current;
+   const details=projectDetails.current;
+   const target=Math.min(details.offsetTop,modal.scrollHeight-modal.clientHeight);
+   details.focus({preventScroll:true});
+   if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+     modal.scrollTo({top:target,behavior:"instant"});
+     return;
+   }
+
+   const start=modal.scrollTop;
+   const startedAt=performance.now();
+   const animateScroll=(time)=>{
+     const progress=Math.min(Math.max((time-startedAt)/DETAIL_SCROLL_DURATION,0),1);
+     const easedProgress=progress*progress*(3-2*progress);
+     modal.scrollTo({top:start+(target-start)*easedProgress,behavior:"instant"});
+     detailScrollFrame.current=progress<1?window.requestAnimationFrame(animateScroll):0;
+   };
+   detailScrollFrame.current=window.requestAnimationFrame(animateScroll);
  };
  const closeProject=()=>{
    const modal=dialog.current;
    if(!modal.open || lightboxCloseTimer.current!==null) return;
 
+   cancelDetailScroll();
    delete modal.dataset.visible;
    if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){
      modal.close();
@@ -489,13 +559,8 @@ export default function FlyOnPage({allProjects=false}){
  </header>
  <main className={allProjects?"projects-page":undefined}>
   {!allProjects && <>
-  <section
-    id="home"
-    className="hero"
-    onPointerMove={updateHeroGlow}
-    onPointerLeave={hideHeroGlow}
-    onPointerCancel={hideHeroGlow}
-  >
+  <section id="home" className="hero">
+   <HeroParticles/>
    <a href="#about" className="badge label"><Telescope size={16} strokeWidth={1.9} aria-hidden="true"/>Creative Design Studio</a>
    <h1 aria-label="We love to play with creativity">
      <span className="hero-title-line">We love to play</span><br/>
@@ -521,8 +586,8 @@ export default function FlyOnPage({allProjects=false}){
       onClick={()=>selectCategory(category)}
     >{category ?? "All work"}</button>)}
    </div>
-   <div ref={workGrid} className="grid md:grid-cols-2 gap-4 work-gallery-grid">{visibleProjects.map(([title,type,description],i)=>
-    <button key={title} className="work-project text-left" style={{"--project-transition-name":`work-project-${i}`}} aria-label={`${title} ${type}`} hidden={selectedCategory!==null && !type.split(" · ").includes(selectedCategory)} data-reveal={i % 2 === 0 ? "2" : "3"} onClick={()=>openProject(i)}>
+   <div ref={workGrid} className="grid md:grid-cols-2 gap-4 work-gallery-grid">{visibleProjects.map(({title,services,description},i)=>
+    <button key={title} className="work-project text-left" style={{"--project-transition-name":`work-project-${i}`}} aria-label={`${title} ${services.join(" · ")}`} hidden={selectedCategory!==null && !services.includes(selectedCategory)} data-reveal={i % 2 === 0 ? "2" : "3"} onClick={()=>openProject(i)}>
      <Artwork id={i}/>
      <div className="project-card-overlay">
       <span className="project-card-icon"><Plus size={24} strokeWidth={1.9} aria-hidden="true"/></span>
@@ -548,8 +613,45 @@ export default function FlyOnPage({allProjects=false}){
  <footer className="blockSection" id="contact"><div className="label" data-reveal="0"><span className="section-number">04</span> / Contact</div><h2 data-reveal="1">Let’s talk</h2>
  <a className="btn btn-primary" data-reveal="2" href="mailto:hello@flyon.studio">hello@flyon.studio <ArrowUpRight size={19} strokeWidth={1.9} aria-hidden="true"/></a>
  <div className="mt-24 flex justify-between items-center" data-reveal="3"><Logo href={allProjects?"/#home":"#home"}/><a className="flex gap-2" href={allProjects?"#work":"#home"}>Back to top <ArrowUp size={19} strokeWidth={1.9} aria-hidden="true"/></a></div></footer>
- <dialog ref={dialog} style={{"--lightbox-duration":`${LIGHTBOX_DURATION}ms`}} aria-label={projects[active][0]} onCancel={e=>{e.preventDefault();closeProject()}} onClick={e=>{if(e.target===dialog.current)closeProject()}}>
- <article><Artwork id={active}/><div className="p-7"><h3 className="text-3xl font-bold mb-3">{projects[active][0]}</h3>{projects[active][2]}</div>
- <button className="absolute top-4 right-4 rounded-full bg-card size-10 grid place-items-center" aria-label="Close project" onClick={closeProject}><X size={24} strokeWidth={1.9} aria-hidden="true"/></button></article></dialog>
+ <dialog ref={dialog} style={{"--lightbox-duration":`${LIGHTBOX_DURATION}ms`}} aria-label={activeProject.title} onCancel={e=>{e.preventDefault();closeProject()}} onClick={e=>{if(e.target===dialog.current)closeProject()}} onWheel={cancelDetailScroll} onTouchStart={cancelDetailScroll} onKeyDown={e=>{
+   cancelDetailScroll();
+   if(slideCount>1 && (e.key==="ArrowLeft" || e.key==="ArrowRight")){
+     e.preventDefault();
+     changeSlide(e.key==="ArrowRight"?1:-1);
+   }
+ }}>
+ <article>
+  <div className="lightbox-close-anchor">
+   <button className="lightbox-close absolute top-4 right-4 rounded-full size-10 grid place-items-center" aria-label="Close project" onClick={closeProject}><X size={24} strokeWidth={1.9} aria-hidden="true"/></button>
+  </div>
+  <div className="lightbox-gallery" role="group" aria-label="Project images" onPointerMove={event=>{
+   if(event.pointerType!=="touch") dialog.current.toggleAttribute("data-gallery-hover-ready",true);
+  }}>
+   <div className="lightbox-track" style={{transform:`translateX(${-(slidePosition+(slideCount>1?1:0))*100}%)`}} onTransitionEnd={settleWrappedSlide}>
+    {slideCount>1 && <div className="lightbox-slide" aria-hidden="true"><img src={galleryImages.at(-1).src} alt=""/></div>}
+    <div className="lightbox-slide" aria-hidden={activeSlide!==0} role="img" aria-label={`${activeProject.title} project artwork`}><Artwork id={active}/></div>
+    {galleryImages.map(({src,alt},i)=><div className="lightbox-slide" key={src} aria-hidden={activeSlide!==i+1}><img src={src} alt={alt}/></div>)}
+    {slideCount>1 && <div className="lightbox-slide" aria-hidden="true"><Artwork id={active}/></div>}
+   </div>
+   {slideCount>1 && <>
+    <button type="button" className="lightbox-nav lightbox-prev size-10" aria-label="Previous image" onClick={()=>changeSlide(-1)}><ChevronLeft size={24} strokeWidth={1.9} aria-hidden="true"/></button>
+    <button type="button" className="lightbox-nav lightbox-next size-10" aria-label="Next image" onClick={()=>changeSlide(1)}><ChevronRight size={24} strokeWidth={1.9} aria-hidden="true"/></button>
+    <span className="lightbox-count" aria-live="polite">{activeSlide+1} / {slideCount}</span>
+   </>}
+   <button type="button" className="lightbox-scroll-hint" data-visible={showScrollHint} aria-hidden={!showScrollHint} tabIndex={showScrollHint?0:-1} onClick={scrollToProjectDetails}>Detail <ChevronDown size={16} strokeWidth={2} aria-hidden="true"/></button>
+  </div>
+  <div className="lightbox-details" ref={projectDetails} tabIndex={-1}>
+   <h3 className="lightbox-title">{activeProject.title}</h3>
+   <div className="lightbox-summary">
+    {activeProject.description.split("\n\n").map(paragraph=><p key={paragraph}>{paragraph}</p>)}
+   </div>
+   <dl className="lightbox-metadata">
+    <div><dt>Client</dt><dd>{activeProject.client || "—"}</dd></div>
+    <div><dt>Service</dt><dd className="lightbox-service-list">{activeProject.services.map(service=><span key={service}>{service}</span>)}</dd></div>
+    <div><dt>Year</dt><dd>{activeProject.year || "—"}</dd></div>
+    <div><dt>Visit</dt><dd>{activeProject.resultUrl ? <a href={activeProject.resultUrl} target="_blank" rel="noopener noreferrer">{formatVisitLabel(activeProject.resultUrl)}</a> : <span className="lightbox-placeholder">—</span>}</dd></div>
+   </dl>
+  </div>
+ </article></dialog>
  </>
 }

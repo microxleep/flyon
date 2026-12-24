@@ -109,49 +109,22 @@ nav[data-indicator-visible="true"]::before{opacity:1}
 .btn-primary:hover{background:var(--action-hover)}
 .outlineBtn{border:1.4px solid var(--foreground)}
 .outlineBtn:hover{background:var(--secondary);color:var(--action-hover);border-color:var(--action)}
-.hero{--grid-top:var(--nav-height);position:relative;isolation:isolate;overflow:hidden;min-height:max(680px,calc(100svh - 96px));padding:130px 0 70px;flex-direction:column;justify-content:center;text-align:center}
-.hero::before{
- --grid-line:color-mix(in oklab,var(--foreground) 5%,transparent);
- content:"";
+.hero{position:relative;isolation:isolate;overflow:hidden;min-height:max(680px,calc(100svh - 96px));padding:130px 0 70px;flex-direction:column;justify-content:center;text-align:center}
+.hero-particles{
+ --particle-color:78,104,133;
+ --particle-accent:13,130,100;
  position:absolute;
- inset:var(--grid-top) 0 0;
- background-image:
-  linear-gradient(to right,var(--grid-line) 1px,transparent 1px),
-  linear-gradient(to bottom,var(--grid-line) 1px,transparent 1px);
- background-size:24px 24px;
- background-position:center top;
- mask-image:radial-gradient(ellipse 90% 90% at 50% 0%,#000 20%,transparent 100%);
+ inset:var(--nav-height) 0 0;
+ width:100%;
+ height:calc(100% - var(--nav-height));
+ display:block;
  pointer-events:none;
- z-index:-2;
+ z-index:-1;
+ mask-image:radial-gradient(ellipse 45% 55% at 50% 50%,#0003 0%,#0007 60%,#000 100%);
 }
-[data-theme="dark"] .hero::before{
- --grid-line:color-mix(in oklab,var(--foreground) 3%,transparent);
-}
-@media (any-hover:hover) and (any-pointer:fine) and (prefers-reduced-motion:no-preference){
- .hero::after{
-  --glow-line:color-mix(in oklab,var(--primary) 9%,transparent);
-  --glow-fill:color-mix(in oklab,var(--primary) 1%,transparent);
-  --glow-position:var(--glow-x,50%) calc(var(--glow-y,50%) - var(--grid-top));
-  content:"";
-  position:absolute;
-  inset:var(--grid-top) 0 0;
-  background-image:
-   linear-gradient(to right,var(--glow-line) 1px,transparent 1px),
-   linear-gradient(to bottom,var(--glow-line) 1px,transparent 1px),
-   radial-gradient(circle 200px at var(--glow-position),var(--glow-fill),transparent);
-  background-size:24px 24px,24px 24px,100% 100%;
-  background-position:center top;
-  mask-image:radial-gradient(circle 210px at var(--glow-position),black,transparent 100%);
-  opacity:0;
-  transition:opacity 300ms ease-out;
-  pointer-events:none;
-  z-index:-1;
- }
- .hero[data-glow-active="true"]::after{opacity:1}
- [data-theme="dark"] .hero::after{
-  --glow-line:color-mix(in oklab,var(--primary) 6%,transparent);
-  --glow-fill:color-mix(in oklab,var(--primary) .5%,transparent);
- }
+[data-theme="dark"] .hero-particles{
+ --particle-color:190,208,224;
+ --particle-accent:65,218,164;
 }
 .label{font-size:12px;line-height:1.4;font-weight:600;text-transform:uppercase;letter-spacing:.12em}
 .section-number{color:var(--action)}
@@ -162,7 +135,7 @@ h1{font-size:min(7.35vw,125px);margin:30px 0 0}
 .hero-title-line,.hero-highlight-line{display:inline-block}
 .hero-highlight-line{white-space:nowrap}
 @media(prefers-reduced-motion:no-preference){
- .hero::before{animation:hero-grid-enter 900ms ease-out backwards}
+ .hero-particles{animation:hero-particles-enter 900ms ease-out backwards}
  .hero > .badge,
  .hero-title-line,
  .hero-highlight-line,
@@ -178,7 +151,7 @@ h1{font-size:min(7.35vw,125px);margin:30px 0 0}
  .hero-actions > a:last-child{animation-delay:640ms}
  .hero > .badge:focus-visible,.hero-actions > a:focus-visible{animation:none}
 }
-@keyframes hero-grid-enter{
+@keyframes hero-particles-enter{
  from{opacity:0}
  to{opacity:1}
 }
@@ -302,13 +275,13 @@ h2{font-size:clamp(44px,6.3vw,106px);margin:25px 0 55px}
 }
 .project-card-description>div{min-height:0;overflow:hidden}
 .project-card-description p{
- padding-top:10px;
+ margin-top:10px;
  font-size:14px;
  line-height:1.55;
  color:#ffffffe8;
  display:-webkit-box;
  -webkit-box-orient:vertical;
- -webkit-line-clamp:3;
+ -webkit-line-clamp:2;
  overflow:hidden;
 }
 .work-project:is(:hover,:focus-visible) .project-card-description{grid-template-rows:1fr;opacity:1}
@@ -418,9 +391,72 @@ footer :focus-visible{outline-color:var(--footer-primary)}
 .tideway-mark i{display:block;height:2.8cqw;border-bottom:1.4cqw solid #248da3;border-radius:0 0 60% 55%;transform:skewX(-25deg)}
 .tideway-card strong{font-size:12cqw;line-height:.85;letter-spacing:-.09em}
 .tideway-card small{font-size:1.8cqw;letter-spacing:.13em;font-weight:700}
-dialog{margin:auto;width:min(92%,680px);border-radius:15px;background:var(--card);color:var(--foreground);opacity:0;transform:translateY(18px) scale(.96);transition:opacity var(--lightbox-duration) ease,transform var(--lightbox-duration) cubic-bezier(.22,1,.36,1)}
+dialog{margin:auto;width:min(92%,960px);max-height:calc(100svh - 32px);overflow-y:auto;scrollbar-width:none;border-radius:15px;background:var(--card);color:var(--foreground);opacity:0;transform:translateY(18px) scale(.96);transition:opacity var(--lightbox-duration) ease,transform var(--lightbox-duration) cubic-bezier(.22,1,.36,1)}
+dialog::-webkit-scrollbar{display:none}
 dialog[data-visible="true"]{opacity:1;transform:none}
-dialog .art{font-size:min(17vw,125px)}
+dialog article{position:relative}
+.lightbox-close-anchor{position:sticky;top:0;height:0;z-index:10}
+.lightbox-gallery{position:relative;overflow:hidden;aspect-ratio:3/2;background:var(--card);border-radius:15px 15px 0 0}
+.lightbox-details{
+ display:grid;
+ grid-template-columns:minmax(0,2fr) minmax(0,1fr);
+ grid-template-areas:"title ." "summary metadata";
+ gap:12px clamp(22px,4vw,52px);
+ padding:clamp(20px,2.5vw,32px);
+ align-items:start;
+}
+.lightbox-summary{grid-area:summary;max-width:530px}
+.lightbox-title{grid-area:title;max-width:530px;font-size:clamp(25px,2.75vw,36px);font-weight:700;letter-spacing:-.035em;line-height:1.12}
+.lightbox-summary p{font-size:15px;line-height:1.6;color:var(--secondary-foreground)}
+.lightbox-summary p+p{margin-top:12px}
+.lightbox-metadata{grid-area:metadata;display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin:0;width:min(100%,250px);justify-self:end}
+.lightbox-metadata dt{font-size:10px;font-weight:600;letter-spacing:.12em;line-height:1.45;text-transform:uppercase;color:var(--secondary-foreground);margin-bottom:4px}
+.lightbox-metadata dd{font-size:14px;font-weight:600;line-height:1.5;margin:0;overflow-wrap:anywhere}
+.lightbox-service-list{display:flex;flex-direction:column;gap:3px}
+.lightbox-metadata a{display:inline-block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:top;color:var(--foreground);text-decoration:none;text-underline-offset:3px;transition:color .22s}
+.lightbox-metadata a:is(:hover,:focus-visible){color:var(--action);text-decoration:underline}
+.lightbox-placeholder{color:var(--secondary-foreground)}
+@media(max-width:640px){
+ .lightbox-details{grid-template-columns:minmax(0,1fr);grid-template-areas:"title" "summary" "metadata"}
+ .lightbox-metadata{width:auto;justify-self:stretch;margin-top:10px}
+}
+.lightbox-track{display:flex;width:100%;height:100%;transition:transform var(--lightbox-duration) cubic-bezier(.22,1,.36,1)}
+.lightbox-slide{flex:0 0 100%;min-width:0;height:100%;overflow:hidden}
+.lightbox-slide>img{display:block;width:100%;height:100%;object-fit:contain;object-position:center}
+.lightbox-slide .art{width:100%;height:100%;aspect-ratio:auto;border-radius:0;font-size:min(17vw,125px)}
+.lightbox-slide .art>img{height:92%;width:auto;max-width:65%;object-fit:contain}
+.lightbox-nav{position:absolute;top:50%;transform:translateY(-50%);display:grid;place-items:center;border-radius:50%;z-index:1}
+.lightbox-close,.lightbox-nav{background:#101827b3;color:#fff}
+.lightbox-prev{left:16px}
+.lightbox-next{right:16px}
+.lightbox-close:hover,.lightbox-nav:hover{background:#101827ef}
+.lightbox-count{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);padding:6px 12px;border-radius:20px;background:#101827b3;color:#fff;font-size:13px;font-weight:600;line-height:1.3;pointer-events:none}
+.lightbox-close,.lightbox-next{--control-offset-x:100px;--control-angle:-180deg}
+.lightbox-prev{--control-offset-x:-100px;--control-angle:180deg}
+.lightbox-count{--control-offset-y:42px;--control-angle:-90deg}
+dialog:not([data-visible="true"]){--control-hidden:1;--control-pointer:none}
+dialog :is(.lightbox-close,.lightbox-nav,.lightbox-count){
+ translate:calc(var(--control-offset-x,0px)*var(--control-hidden,0)) calc(var(--control-offset-y,0px)*var(--control-hidden,0));
+ rotate:calc(var(--control-angle)*var(--control-hidden,0));
+ opacity:calc(1 - var(--control-hidden,0));
+ transition:translate var(--lightbox-duration) ease,rotate var(--lightbox-duration) ease,opacity .25s,background-color .25s;
+}
+dialog :is(.lightbox-close,.lightbox-nav){pointer-events:var(--control-pointer,auto)}
+@media(hover:hover) and (pointer:fine){
+ dialog[data-visible="true"]{--control-hidden:1;--control-pointer:none}
+ dialog[data-visible="true"][data-gallery-hover-ready]:not([data-details-view]):has(.lightbox-gallery:hover,.lightbox-close:hover),
+ dialog[data-visible="true"] :is(.lightbox-close,.lightbox-nav):focus-visible{
+  --control-hidden:0;
+  --control-pointer:auto;
+ }
+}
+.lightbox-scroll-hint{position:absolute;right:16px;bottom:12px;display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:20px;background:#101827b3;color:#fff;font-size:12px;font-weight:600;line-height:1.3;opacity:0;visibility:hidden;pointer-events:none;transition:opacity 800ms ease,visibility 0s linear 800ms,background-color .22s,color .22s}
+.lightbox-scroll-hint[data-visible="true"]{opacity:1;visibility:visible;pointer-events:auto;transition-delay:0s}
+.lightbox-scroll-hint:hover{background:#101827ef;color:#fff}
+@media(max-width:480px){
+ .lightbox-gallery:has(.lightbox-scroll-hint) .lightbox-count{left:12px;transform:none}
+ .lightbox-scroll-hint{right:12px}
+}
 dialog::backdrop{background:color-mix(in oklab,var(--footer-background) 78%,transparent);opacity:0;backdrop-filter:blur(0);transition:opacity var(--lightbox-duration,800ms) ease,backdrop-filter var(--lightbox-duration,800ms) ease}
 dialog[data-visible="true"]::backdrop{opacity:1;backdrop-filter:blur(8px)}
 body:has(dialog[open]){overflow:hidden}
