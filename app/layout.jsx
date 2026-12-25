@@ -4,8 +4,8 @@ import "./globals.css";
 import PageScrollbar from "./page-scrollbar";
 
 export const metadata = {
-  title: "FlyOn — Creative Design Studio",
-  description: "Explore FlyOn’s brand identities, packaging, websites and motion design."
+  title: "Playon — Creative Design Studio",
+  description: "Explore Playon’s brand identities, packaging, websites and motion design."
 };
 export default function Layout({children}){
   return (
@@ -15,7 +15,7 @@ export default function Layout({children}){
           (() => {
             let theme;
             try {
-              theme = localStorage.getItem("flyon-theme") ?? localStorage.getItem("playon-theme");
+              theme = localStorage.getItem("playon-theme") ?? localStorage.getItem("flyon-theme");
             } catch {}
             if (theme !== "light" && theme !== "dark") {
               theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
