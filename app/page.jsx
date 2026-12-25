@@ -1,5 +1,5 @@
-import FlyOnPage from "./flyon-page";
+import PlayonPage from "./playon-page";
 
 export default function Home(){
-  return <FlyOnPage/>;
+  return <PlayonPage/>;
 }

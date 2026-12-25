@@ -1,10 +1,10 @@
-import FlyOnPage from "../flyon-page";
+import PlayonPage from "../playon-page";
 
 export const metadata = {
-  title: "All projects — FlyOn",
-  description: "Explore all of FlyOn’s design projects."
+  title: "All projects — Playon",
+  description: "Explore all of Playon’s design projects."
 };
 
 export default function Projects(){
-  return <FlyOnPage allProjects/>;
+  return <PlayonPage allProjects/>;
 }

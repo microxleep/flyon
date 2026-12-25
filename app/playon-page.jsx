@@ -190,13 +190,8 @@ function formatVisitLabel(url) {
     return url;
   }
 }
-function Logo({href="#home"}) {
-  return (
-    <a href={href} className="logo" aria-label="FlyOn home">
-      <span className="logo-mark" aria-hidden="true"/>
-      <span>FlyOn</span>
-    </a>
-  );
+function Logo({href}) {
+  return <a href={href} className="logo" aria-label="playon home"/>;
 }
 function ThemeToggle() {
   const activeTransition = useRef(null);
@@ -208,7 +203,7 @@ function ThemeToggle() {
     const next = root.dataset.theme === "dark" ? "light" : "dark";
     const applyTheme = () => {
       root.dataset.theme = next;
-      try { localStorage.setItem("flyon-theme", next); } catch {}
+      try { localStorage.setItem("playon-theme", next); } catch {}
     };
 
     if (!document.startViewTransition || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -320,7 +315,7 @@ function ServiceAccordion({title,description,index,open,onToggle}){
   </div>
  </div>;
 }
-export default function FlyOnPage({allProjects=false}){
+export default function PlayonPage({allProjects=false}){
  const [menu,setMenu]=useState(false),[active,setActive]=useState(0);
  const [activeSection,setActiveSection]=useState(allProjects?"#work":"");
  const [selectedCategory,setSelectedCategory]=useState(null);
@@ -570,7 +565,11 @@ export default function FlyOnPage({allProjects=false}){
    <p>Design isn't just about making something look beautiful. It's a process of turning ideas into visual experiences that grab attention, communicate messages clearly, and leave a strong impression.</p>
    <div className="hero-actions flex gap-3"><a className="btn btn-primary" href="#contact">Start a project <Unplug size={21} strokeWidth={1.9} aria-hidden="true"/></a><a className="btn outlineBtn" href="#work">See our work <Palette size={19} strokeWidth={1.9} aria-hidden="true"/></a></div>
   </section>
-  <div className="ticker" aria-hidden="true" data-reveal="0">{[0,1].map(i=><div key={i}>{services.map(([t])=><span key={t}>{t}<Asterisk /></span>)}</div>)}</div>
+  <div className="ticker project-ticker">
+   {[0,1].map(i=><div key={i} aria-hidden={i===1?true:undefined}>
+    {projects.map(({title})=><span key={title}>{title}</span>)}
+   </div>)}
+  </div>
   </>}
   <section id="work" className="blockSection">
    {allProjects? <>
@@ -606,13 +605,14 @@ export default function FlyOnPage({allProjects=false}){
    {services.map(([t,d],i)=><ServiceAccordion key={t} title={t} description={d} index={i} open={openService===i} onToggle={()=>setOpenService(current=>current===i?null:i)}/>)}
   </section>
   <section id="about" className="blockSection">
-   <div className="label" data-reveal="0"><span className="section-number">03</span> / About FlyOn</div><h2 data-reveal="1">Play is our process</h2>
+   <div className="label" data-reveal="0"><span className="section-number">03</span> / About Playon</div><h2 data-reveal="1">Play is our process</h2>
    <p className="max-w-3xl text-xl md:text-3xl" data-reveal="2">We’re a creative design studio working with founders and marketing teams. We start with a conversation, explore ideas through sketches and prototypes, then test them where people will see them — on a shelf, on a screen, or out in the street.</p>
   </section>
   </>}
  </main>
+ {!allProjects && <div className="ticker" aria-hidden="true" data-reveal="0">{[0,1].map(i=><div key={i}>{services.map(([t])=><span key={t}>{t}<Asterisk /></span>)}</div>)}</div>}
  <footer className="blockSection" id="contact"><div className="label" data-reveal="0"><span className="section-number">04</span> / Contact</div><h2 data-reveal="1">Let’s talk</h2>
- <a className="btn btn-primary" data-reveal="2" href="mailto:hello@flyon.studio">hello@flyon.studio <ArrowUpRight size={19} strokeWidth={1.9} aria-hidden="true"/></a>
+ <a className="btn btn-primary" data-reveal="2" href="mailto:hello@playon.studio">hello@playon.studio <ArrowUpRight size={19} strokeWidth={1.9} aria-hidden="true"/></a>
  <div className="mt-24 flex justify-between items-center" data-reveal="3"><Logo href={allProjects?"/#home":"#home"}/><a className="flex gap-2" href={allProjects?"#work":"#home"}>Back to top <ArrowUp size={19} strokeWidth={1.9} aria-hidden="true"/></a></div></footer>
  <dialog ref={dialog} style={{"--lightbox-duration":`${LIGHTBOX_DURATION}ms`}} aria-label={activeProject.title} onCancel={e=>{e.preventDefault();closeProject()}} onClick={e=>{if(e.target===dialog.current)closeProject()}} onWheel={cancelDetailScroll} onTouchStart={cancelDetailScroll} onKeyDown={e=>{
    cancelDetailScroll();
