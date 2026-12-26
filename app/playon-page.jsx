@@ -48,20 +48,16 @@ const clientTickerSlide = 500;
 const clientTickerStep = clientTickerHold + clientTickerSlide;
 const clientTickerDuration = clientLogos.length * clientTickerStep;
 
-function clientTickerTiming(positions) {
-  const stops = positions.slice(0,-1).flatMap((position,index)=>[0,.25,.5,.75,1].map(progress=>{
-    const eased = progress * progress * (3 - 2 * progress);
-    const distance = position + (positions[index+1] - position) * eased;
-    const time = (index * clientTickerStep + clientTickerHold + progress * clientTickerSlide) / clientTickerDuration;
-    return `${distance.toFixed(7)} ${(time * 100).toFixed(6)}%`;
-  }));
-  return `linear(${positions[0]} 0%, ${stops.join(", ")})`;
-}
-
+const clientTickerStops = clientLogos.flatMap((_,index)=>[0,.25,.5,.75,1].map(progress=>{
+  const eased = progress * progress * (3 - 2 * progress);
+  const distance = (index + eased) / clientLogos.length;
+  const time = (index * clientTickerStep + clientTickerHold + progress * clientTickerSlide) / clientTickerDuration;
+  return `${distance.toFixed(7)} ${(time * 100).toFixed(6)}%`;
+}));
 const clientTickerStyle = {
   "--client-ticker-count": clientLogos.length,
   "--client-ticker-duration": `${clientTickerDuration}ms`,
-  "--client-ticker-timing": clientTickerTiming(Array.from({length:clientLogos.length+1},(_,index)=>index/clientLogos.length)),
+  "--client-ticker-timing": `linear(0 0%, ${clientTickerStops.join(", ")})`,
 };
 
 function balanceClientLogoGaps(track, repeatTrack) {
@@ -89,17 +85,6 @@ function balanceClientLogoGaps(track, repeatTrack) {
     const position = `${offset}px`;
     logo.style.setProperty("--client-logo-offset", position);
     repeats[i].style.setProperty("--client-logo-offset", position);
-
-    if(logo.hasAttribute("data-compact-logo")) {
-      const edgeAdjustment = space=>Math.min(18, Math.max(0, space - 12) * .28);
-      const positions = Array(logos.length).fill(0);
-      // A logo is last when its group starts four slots earlier.
-      positions[i] = -edgeAdjustment(margins[i] + offset) / 100;
-      positions[(i+logos.length-4)%logos.length] = edgeAdjustment(margins[i] - offset) / 100;
-      const timing = clientTickerTiming([...positions,positions[0]]);
-      logo.style.setProperty("--client-logo-edge-timing", timing);
-      repeats[i].style.setProperty("--client-logo-edge-timing", timing);
-    }
   });
 }
 
@@ -403,7 +388,7 @@ function ServiceAccordion({title,description,index,open,onToggle}){
 
  return <div className="service-item" data-reveal={Math.min(index+2,4)}>
   <button type="button" className="service-trigger" aria-expanded={open} aria-controls={panelId} onClick={onToggle}>
-   <span>{title}</span>
+   <span className="service-title">{title}</span>
    <span className="service-indicator" aria-hidden="true">
     <Plus className="service-expand"/>
     <Minus className="service-collapse"/>
@@ -722,7 +707,7 @@ export default function PlayonPage({allProjects=false}){
    </div>
    <div className="ticker project-ticker" ref={clientTicker} style={clientTickerStyle}>
     {[0,1].map(i=><div key={i} aria-hidden={i===1?true:undefined}>
-     {clientLogos.map(([name,logo,scale])=><span key={name} style={{"--client-logo-scale":scale,"--client-logo-ratio":logo.width/logo.height}}><Image src={logo} alt={i===0?name:""} data-compact-logo={logo.width<logo.height?true:undefined} unoptimized/></span>)}
+     {clientLogos.map(([name,logo,scale])=><span key={name} style={{"--client-logo-scale":scale,"--client-logo-ratio":logo.width/logo.height}}><Image src={logo} alt={i===0?name:""} unoptimized/></span>)}
     </div>)}
    </div>
   </section>
@@ -766,10 +751,15 @@ export default function PlayonPage({allProjects=false}){
   </section>
   </>}
  </main>
- {!allProjects && <div className="ticker" aria-hidden="true" data-reveal="0">{[0,1].map(i=><div key={i}>{services.map(([t])=><span key={t}>{t}<Asterisk /></span>)}</div>)}</div>}
  <footer className="blockSection" id="contact" tabIndex={-1}><div className="label" data-reveal="0"><span className="section-number">05</span> / Contact</div><h2 data-reveal="1">Let’s talk</h2>
  <a className="btn btn-primary" data-reveal="2" href="mailto:hello@playon.studio">hello@playon.studio <ArrowUpRight size={19} strokeWidth={1.9} aria-hidden="true"/></a>
- <div className="mt-24 flex justify-between items-center" data-reveal="3"><Logo href={allProjects?"/#home":"#home"} onClick={scrollToSection}/><a className="flex gap-2" href={allProjects?"#work":"#home"} onClick={scrollToSection}>Back to top <ArrowUp size={19} strokeWidth={1.9} aria-hidden="true"/></a></div></footer>
+ <div className="mt-24 flex flex-wrap items-center gap-4" data-reveal="3"><Logo href={allProjects?"/#home":"#home"} onClick={scrollToSection}/><a className="ml-auto flex gap-2" href={allProjects?"#work":"#home"} onClick={scrollToSection}>Back to top <ArrowUp size={19} strokeWidth={1.9} aria-hidden="true"/></a></div>
+ {!allProjects && <div className="ticker footer-ticker" aria-hidden="true" data-reveal="0">{[0,1].map(i=><div key={i}>{services.map(([t])=><span key={t}>{t}<Asterisk /></span>)}</div>)}</div>}
+ <div className="footer-meta">
+  <small>© 2026 Playon. All rights reserved.</small>
+  <span>Creative Design Studio</span>
+ </div>
+ </footer>
  <dialog ref={dialog} style={{"--lightbox-duration":`${LIGHTBOX_DURATION}ms`}} aria-label={activeProject.title} onCancel={e=>{e.preventDefault();closeProject()}} onClick={e=>{if(e.target===dialog.current)closeProject()}} onWheel={cancelDetailScroll} onTouchStart={cancelDetailScroll} onKeyDown={e=>{
    cancelDetailScroll();
    if(slideCount>1 && (e.key==="ArrowLeft" || e.key==="ArrowRight")){
