@@ -21,6 +21,8 @@ export default function HeroParticles() {
     let visible = true;
     let color;
     let accent;
+    let lineWidth;
+    let lineOpacity;
 
     const draw = (elapsed = 0) => {
       context.clearRect(0, 0, width, height);
@@ -36,7 +38,7 @@ export default function HeroParticles() {
       }
 
       // Fade connections naturally as neighboring particles move apart.
-      context.lineWidth = 0.45;
+      context.lineWidth = lineWidth;
       for (let i = 0; i < particles.length; i++) {
         const particle = particles[i];
         for (let j = i + 1; j < particles.length; j++) {
@@ -44,7 +46,8 @@ export default function HeroParticles() {
           const distance = Math.hypot(particle.x - neighbor.x, particle.y - neighbor.y);
           if (distance >= connectionDistance) continue;
 
-          context.strokeStyle = `rgba(${color},${0.22 * (1 - distance / connectionDistance)})`;
+          context.strokeStyle = color;
+          context.globalAlpha = lineOpacity * (1 - distance / connectionDistance);
           context.beginPath();
           context.moveTo(particle.x, particle.y);
           context.lineTo(neighbor.x, neighbor.y);
@@ -54,7 +57,8 @@ export default function HeroParticles() {
         if (pointer.active) {
           const distance = Math.hypot(particle.x - pointer.x, particle.y - pointer.y);
           if (distance < 145) {
-            context.strokeStyle = `rgba(${accent},${0.25 * (1 - distance / 145)})`;
+            context.strokeStyle = accent;
+            context.globalAlpha = 0.25 * (1 - distance / 145);
             context.beginPath();
             context.moveTo(particle.x, particle.y);
             context.lineTo(pointer.x, pointer.y);
@@ -62,7 +66,8 @@ export default function HeroParticles() {
           }
         }
 
-        context.fillStyle = `rgba(${particle.highlight ? accent : color},${particle.opacity})`;
+        context.fillStyle = particle.highlight ? accent : color;
+        context.globalAlpha = particle.opacity;
         context.beginPath();
         context.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
         context.fill();
@@ -71,9 +76,10 @@ export default function HeroParticles() {
 
     const updatePalette = () => {
       const style = getComputedStyle(canvas);
-      const dark = document.documentElement.dataset.theme === "dark";
-      color = style.getPropertyValue("--particle-color").trim() || (dark ? "190,208,224" : "78,104,133");
-      accent = style.getPropertyValue("--particle-accent").trim() || (dark ? "65,218,164" : "13,130,100");
+      color = style.getPropertyValue("--particle-color").trim();
+      accent = style.getPropertyValue("--particle-accent").trim();
+      lineWidth = Number.parseFloat(style.getPropertyValue("--particle-line-width"));
+      lineOpacity = Number.parseFloat(style.getPropertyValue("--particle-line-opacity"));
       draw();
     };
 
