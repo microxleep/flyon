@@ -1,7 +1,7 @@
 import PlayonPage from "../playon-page";
 
 export const metadata = {
-  title: "All projects — Playon",
+  title: "All Projects | Playon",
   description: "Explore all of Playon’s design projects."
 };
 

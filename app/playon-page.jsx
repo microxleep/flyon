@@ -1,9 +1,92 @@
 "use client";
 import {useState,useRef,useEffect,useLayoutEffect} from "react";
 import {flushSync} from "react-dom";
+import Image from "next/image";
 import Link from "next/link";
 import HeroParticles from "./hero-particles";
 import {ArrowUp,ArrowUpRight,Asterisk,ChevronDown,ChevronLeft,ChevronRight,House,LayoutGrid,Menu,Minus,Moon,Palette,Plus,Sun,Telescope,Unplug,X} from "lucide-react";
+import nineCommLogo from "../client_logo/9COMM.svg";
+import bniLogo from "../client_logo/BNI.svg";
+import gojekLogo from "../client_logo/GOJEK.svg";
+import inkaLogo from "../client_logo/INKA.svg";
+import inluLogo from "../client_logo/INLU 2022.svg";
+import kementerianPuLogo from "../client_logo/KEMENTERIAN PU.svg";
+import kkiLogo from "../client_logo/KKI CONSULTING.svg";
+import matayaLogo from "../client_logo/MATAYA.svg";
+import mrtLogo from "../client_logo/MRT JAKARTA.svg";
+import pegadaianLogo from "../client_logo/PEGADAIAN.svg";
+import pertaminaLogo from "../client_logo/PERTAMINA.svg";
+import qcommLogo from "../client_logo/QCOMM.svg";
+import saratogaLogo from "../client_logo/SARATOGA.svg";
+import telkomselLogo from "../client_logo/TELKOMSEL.svg";
+import toeanLogo from "../client_logo/TOEAN.svg";
+import undpLogo from "../client_logo/UNDP.svg";
+import valeLogo from "../client_logo/VALE INDONESIA.svg";
+
+const clientLogos = [
+  ["9COMM", nineCommLogo, 1.15],
+  ["BNI", bniLogo, .82],
+  ["Mataya", matayaLogo, 1.1],
+  ["Pertamina", pertaminaLogo, 1.02],
+  ["Saratoga", saratogaLogo, .98],
+  ["Kementerian PU", kementerianPuLogo, .91],
+  ["UNDP", undpLogo, .78],
+  ["Gojek", gojekLogo, .91],
+  ["INLU 2022", inluLogo, 1.16],
+  ["Telkomsel", telkomselLogo, .98],
+  ["KKI Consulting", kkiLogo, 1.16],
+  ["MRT Jakarta", mrtLogo, .95],
+  ["Pegadaian", pegadaianLogo, .95],
+  ["INKA", inkaLogo, .83],
+  ["QCOMM", qcommLogo, 1.1],
+  ["Toean", toeanLogo, 1.04],
+  ["Vale Indonesia", valeLogo, .84],
+];
+
+const clientTickerHold = 1800;
+const clientTickerSlide = 500;
+const clientTickerStep = clientTickerHold + clientTickerSlide;
+const clientTickerDuration = clientLogos.length * clientTickerStep;
+
+const clientTickerStops = clientLogos.flatMap((_,index)=>[0,.25,.5,.75,1].map(progress=>{
+  const eased = progress * progress * (3 - 2 * progress);
+  const distance = (index + eased) / clientLogos.length;
+  const time = (index * clientTickerStep + clientTickerHold + progress * clientTickerSlide) / clientTickerDuration;
+  return `${distance.toFixed(7)} ${(time * 100).toFixed(6)}%`;
+}));
+const clientTickerStyle = {
+  "--client-ticker-count": clientLogos.length,
+  "--client-ticker-duration": `${clientTickerDuration}ms`,
+  "--client-ticker-timing": `linear(0 0%, ${clientTickerStops.join(", ")})`,
+};
+
+function balanceClientLogoGaps(track, repeatTrack) {
+  const logos = [...track.querySelectorAll("img")];
+  const repeats = repeatTrack.querySelectorAll("img");
+  const margins = logos.map(logo=>{
+    const slotWidth = logo.parentElement.getBoundingClientRect().width;
+    return (slotWidth - logo.getBoundingClientRect().width) / 2;
+  });
+  const averageGap = 2 * margins.reduce((total,margin)=>total + margin,0) / margins.length;
+  const gutter = Math.min(6, track.getBoundingClientRect().width / logos.length * .02);
+  const limits = margins.map(margin=>Math.max(0, margin - gutter));
+
+  // Distribute the free space over the entire loop, including its seam.
+  const offsets = [0];
+  for(let i=1;i<margins.length;i++) {
+    offsets.push(offsets[i-1] + averageGap - margins[i-1] - margins[i]);
+  }
+  const lower = Math.max(...offsets.map((offset,i)=>-limits[i] - offset));
+  const upper = Math.min(...offsets.map((offset,i)=>limits[i] - offset));
+  const center = (lower + upper) / 2;
+
+  logos.forEach((logo,i)=>{
+    const offset = Math.max(-limits[i], Math.min(limits[i], offsets[i] + center));
+    const position = `${offset}px`;
+    logo.style.setProperty("--client-logo-offset", position);
+    repeats[i].style.setProperty("--client-logo-offset", position);
+  });
+}
 
 const highlights = [
   "creativity",
@@ -16,6 +99,7 @@ const highlights = [
 
 const LIGHTBOX_DURATION=800;
 const DETAIL_SCROLL_DURATION=800;
+const SECTION_SCROLL_DURATION=800;
 
 function useScrollReveal() {
   useLayoutEffect(() => {
@@ -190,8 +274,8 @@ function formatVisitLabel(url) {
     return url;
   }
 }
-function Logo({href}) {
-  return <a href={href} className="logo" aria-label="playon home"/>;
+function Logo({href,onClick}) {
+  return <a href={href} onClick={onClick} className="logo" aria-label="playon home"/>;
 }
 function ThemeToggle() {
   const activeTransition = useRef(null);
@@ -325,8 +409,10 @@ export default function PlayonPage({allProjects=false}){
  const dialog=useRef(null);
  const projectDetails=useRef(null);
  const detailScrollFrame=useRef(0);
+ const sectionScrollFrame=useRef(0);
  const lightboxCloseTimer=useRef(null);
  const navRef=useRef(null);
+ const clientTicker=useRef(null);
  const workGrid=useRef(null);
  const workTransition=useRef(null);
  const visibleProjects=allProjects?projects:projects.slice(0,6);
@@ -335,6 +421,26 @@ export default function PlayonPage({allProjects=false}){
  const slideCount=galleryImages.length+1;
  const activeSlide=(slidePosition+slideCount)%slideCount;
  useScrollReveal();
+ useLayoutEffect(()=>{
+   const ticker=clientTicker.current;
+   if(!ticker) return;
+   const [track,repeatTrack]=ticker.children;
+   const balance=()=>balanceClientLogoGaps(track,repeatTrack);
+   balance();
+   const observer=new ResizeObserver(balance);
+   observer.observe(ticker);
+   track.querySelectorAll("img").forEach(logo=>observer.observe(logo));
+   return ()=>observer.disconnect();
+ },[allProjects]);
+ useEffect(()=>{
+   const stopScroll=()=>window.cancelAnimationFrame(sectionScrollFrame.current);
+   const events=["wheel","touchstart","pointerdown","keydown","popstate","hashchange"];
+   events.forEach(event=>window.addEventListener(event,stopScroll,{passive:true}));
+   return ()=>{
+     stopScroll();
+     events.forEach(event=>window.removeEventListener(event,stopScroll));
+   };
+ },[]);
  useEffect(()=>{
    const close=e=>{if(e.key==="Escape")setMenu(false)};
    window.addEventListener("keydown",close);
@@ -540,22 +646,51 @@ export default function PlayonPage({allProjects=false}){
    };
    transition.finished.then(clearTransition,clearTransition);
  };
+ const scrollToSection=event=>{
+   if(event.button!==0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+   if(event.currentTarget.pathname!==window.location.pathname) return;
+   const hash=event.currentTarget.hash;
+   const section=document.getElementById(hash.slice(1));
+   if(!section) return;
+
+   event.preventDefault();
+   window.cancelAnimationFrame(sectionScrollFrame.current);
+   const root=document.documentElement;
+   const start=window.scrollY;
+   const scrollPadding=parseFloat(getComputedStyle(root).scrollPaddingTop)||0;
+   const target=Math.max(0,Math.min(start+section.getBoundingClientRect().top-scrollPadding,root.scrollHeight-window.innerHeight));
+   if(window.location.hash!==hash) window.history.pushState(null,"",hash);
+   section.focus({preventScroll:true});
+   if(window.matchMedia("(prefers-reduced-motion: reduce)").matches || target===start){
+     window.scrollTo({top:target,behavior:"instant"});
+     return;
+   }
+
+   const startedAt=performance.now();
+   const animateScroll=time=>{
+     const progress=Math.min(Math.max((time-startedAt)/SECTION_SCROLL_DURATION,0),1);
+     const easedProgress=progress*progress*(3-2*progress);
+     window.scrollTo({top:start+(target-start)*easedProgress,behavior:"instant"});
+     sectionScrollFrame.current=progress<1?window.requestAnimationFrame(animateScroll):0;
+   };
+   sectionScrollFrame.current=window.requestAnimationFrame(animateScroll);
+ };
  return <>
  <header onClick={e=>{if(e.target.closest("a"))setMenu(false)}}>
-  <Logo href={allProjects?"/#home":"#home"}/>
+  <Logo href={allProjects?"/#home":"#home"} onClick={scrollToSection}/>
   <nav ref={navRef} className={menu?"open":""}>{["Work","Services","About","Contact"].map(t=>{
     const href="#"+t.toLowerCase();
-    return <a key={t} href={allProjects?`/${href}`:href} aria-current={activeSection===href?"location":undefined}>{t}</a>;
+    return <a key={t} href={allProjects?`/${href}`:href} onClick={scrollToSection} aria-current={activeSection===href?"location":undefined}>{t}</a>;
   })}</nav>
   <div className="nav-actions">
     <ThemeToggle/>
-    <a className="btn btn-dark" href={allProjects?"/#contact":"#contact"}>Let’s talk</a>
+    <a className="btn btn-dark" href={allProjects?"/#contact":"#contact"} onClick={scrollToSection}>Let’s talk</a>
     <button className="md:hidden nav-menu" aria-label="Toggle menu" aria-expanded={menu} onClick={()=>setMenu(!menu)}>{menu?<X size={24} strokeWidth={1.9} aria-hidden="true"/>:<Menu size={24} strokeWidth={1.9} aria-hidden="true"/>}</button>
   </div>
  </header>
  <main className={allProjects?"projects-page":undefined}>
   {!allProjects && <>
-  <section id="home" className="hero">
+  <section id="home" className="hero" tabIndex={-1}>
    <HeroParticles/>
    <a href="#about" className="badge label"><Telescope size={16} strokeWidth={1.9} aria-hidden="true"/>Creative Design Studio</a>
    <h1 aria-label="We love to play with creativity">
@@ -563,20 +698,26 @@ export default function PlayonPage({allProjects=false}){
      <span className="hero-highlight-line" aria-hidden="true">with <RotatingHighlight/></span>
    </h1>
    <p>Design isn't just about making something look beautiful. It's a process of turning ideas into visual experiences that grab attention, communicate messages clearly, and leave a strong impression.</p>
-   <div className="hero-actions flex gap-3"><a className="btn btn-primary" href="#contact">Start a project <Unplug size={21} strokeWidth={1.9} aria-hidden="true"/></a><a className="btn outlineBtn" href="#work">See our work <Palette size={19} strokeWidth={1.9} aria-hidden="true"/></a></div>
+   <div className="hero-actions flex gap-3"><a className="btn btn-primary" href="#contact" onClick={scrollToSection}>Start a project <Unplug size={21} strokeWidth={1.9} aria-hidden="true"/></a><a className="btn outlineBtn" href="#work" onClick={scrollToSection}>See our work <Palette size={19} strokeWidth={1.9} aria-hidden="true"/></a></div>
   </section>
-  <div className="ticker project-ticker">
-   {[0,1].map(i=><div key={i} aria-hidden={i===1?true:undefined}>
-    {projects.map(({title})=><span key={title}>{title}</span>)}
-   </div>)}
-  </div>
+  <section className="client-section" aria-labelledby="client-heading">
+   <div className="client-section-heading">
+    <div className="label"><span className="section-number">01</span> / Various clients</div>
+    <h2 id="client-heading">We work with</h2>
+   </div>
+   <div className="ticker project-ticker" ref={clientTicker} style={clientTickerStyle}>
+    {[0,1].map(i=><div key={i} aria-hidden={i===1?true:undefined}>
+     {clientLogos.map(([name,logo,scale])=><span key={name} style={{"--client-logo-scale":scale,"--client-logo-ratio":logo.width/logo.height}}><Image src={logo} alt={i===0?name:""} unoptimized/></span>)}
+    </div>)}
+   </div>
+  </section>
   </>}
-  <section id="work" className="blockSection">
+  <section id="work" className="blockSection" tabIndex={-1}>
    {allProjects? <>
     <Link className="projects-back" href="/#work" data-reveal="0"><House size={19} strokeWidth={1.9} aria-hidden="true"/>Back</Link>
     <h1 data-reveal="1">What we've done</h1>
    </>: <>
-    <div className="label" data-reveal="0"><span className="section-number">01</span> / Selected work</div><h2 data-reveal="1">Explore our work</h2>
+    <div className="label" data-reveal="0"><span className="section-number">02</span> / Selected work</div><h2 data-reveal="1">Explore our work</h2>
    </>}
    <div className="work-filters" role="group" aria-label="Filter work by service" data-reveal="2">
     {[null,...services.map(([title])=>title)].map(category=><button
@@ -600,20 +741,20 @@ export default function PlayonPage({allProjects=false}){
    {!allProjects && <div className="work-more" data-reveal="2"><Link className="btn" href="/projects">See all projects <LayoutGrid size={19} strokeWidth={1.9} aria-hidden="true"/></Link></div>}
   </section>
   {!allProjects && <>
-  <section id="services" className="blockSection bg-secondary">
-   <div className="label" data-reveal="0"><span className="section-number">02</span> / Services</div><h2 data-reveal="1">What we do</h2>
+  <section id="services" className="blockSection bg-secondary" tabIndex={-1}>
+   <div className="label" data-reveal="0"><span className="section-number">03</span> / Services</div><h2 data-reveal="1">What we do</h2>
    {services.map(([t,d],i)=><ServiceAccordion key={t} title={t} description={d} index={i} open={openService===i} onToggle={()=>setOpenService(current=>current===i?null:i)}/>)}
   </section>
-  <section id="about" className="blockSection">
-   <div className="label" data-reveal="0"><span className="section-number">03</span> / About Playon</div><h2 data-reveal="1">Play is our process</h2>
+  <section id="about" className="blockSection" tabIndex={-1}>
+   <div className="label" data-reveal="0"><span className="section-number">04</span> / About Playon</div><h2 data-reveal="1">Play is our process</h2>
    <p className="max-w-3xl text-xl md:text-3xl" data-reveal="2">We’re a creative design studio working with founders and marketing teams. We start with a conversation, explore ideas through sketches and prototypes, then test them where people will see them — on a shelf, on a screen, or out in the street.</p>
   </section>
   </>}
  </main>
  {!allProjects && <div className="ticker" aria-hidden="true" data-reveal="0">{[0,1].map(i=><div key={i}>{services.map(([t])=><span key={t}>{t}<Asterisk /></span>)}</div>)}</div>}
- <footer className="blockSection" id="contact"><div className="label" data-reveal="0"><span className="section-number">04</span> / Contact</div><h2 data-reveal="1">Let’s talk</h2>
+ <footer className="blockSection" id="contact" tabIndex={-1}><div className="label" data-reveal="0"><span className="section-number">05</span> / Contact</div><h2 data-reveal="1">Let’s talk</h2>
  <a className="btn btn-primary" data-reveal="2" href="mailto:hello@playon.studio">hello@playon.studio <ArrowUpRight size={19} strokeWidth={1.9} aria-hidden="true"/></a>
- <div className="mt-24 flex justify-between items-center" data-reveal="3"><Logo href={allProjects?"/#home":"#home"}/><a className="flex gap-2" href={allProjects?"#work":"#home"}>Back to top <ArrowUp size={19} strokeWidth={1.9} aria-hidden="true"/></a></div></footer>
+ <div className="mt-24 flex justify-between items-center" data-reveal="3"><Logo href={allProjects?"/#home":"#home"} onClick={scrollToSection}/><a className="flex gap-2" href={allProjects?"#work":"#home"} onClick={scrollToSection}>Back to top <ArrowUp size={19} strokeWidth={1.9} aria-hidden="true"/></a></div></footer>
  <dialog ref={dialog} style={{"--lightbox-duration":`${LIGHTBOX_DURATION}ms`}} aria-label={activeProject.title} onCancel={e=>{e.preventDefault();closeProject()}} onClick={e=>{if(e.target===dialog.current)closeProject()}} onWheel={cancelDetailScroll} onTouchStart={cancelDetailScroll} onKeyDown={e=>{
    cancelDetailScroll();
    if(slideCount>1 && (e.key==="ArrowLeft" || e.key==="ArrowRight")){
