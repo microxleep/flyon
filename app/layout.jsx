@@ -4,7 +4,7 @@ import "./globals.css";
 import PageScrollbar from "./page-scrollbar";
 
 export const metadata = {
-  title: "Playon — Creative Design Studio",
+  title: "Playon | Creative Design Studio",
   description: "Explore Playon’s brand identities, packaging, websites and motion design."
 };
 export default function Layout({children}){
