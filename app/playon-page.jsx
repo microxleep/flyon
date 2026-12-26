@@ -40,7 +40,7 @@ const clientLogos = [
   ["INKA", inkaLogo, .83],
   ["QCOMM", qcommLogo, 1.1],
   ["Toean", toeanLogo, 1.04],
-  ["Vale Indonesia", valeLogo, .84],
+  ["Vale Indonesia", valeLogo, .79],
 ];
 
 const clientTickerHold = 1800;
@@ -48,16 +48,20 @@ const clientTickerSlide = 500;
 const clientTickerStep = clientTickerHold + clientTickerSlide;
 const clientTickerDuration = clientLogos.length * clientTickerStep;
 
-const clientTickerStops = clientLogos.flatMap((_,index)=>[0,.25,.5,.75,1].map(progress=>{
-  const eased = progress * progress * (3 - 2 * progress);
-  const distance = (index + eased) / clientLogos.length;
-  const time = (index * clientTickerStep + clientTickerHold + progress * clientTickerSlide) / clientTickerDuration;
-  return `${distance.toFixed(7)} ${(time * 100).toFixed(6)}%`;
-}));
+function clientTickerTiming(positions) {
+  const stops = positions.slice(0,-1).flatMap((position,index)=>[0,.25,.5,.75,1].map(progress=>{
+    const eased = progress * progress * (3 - 2 * progress);
+    const distance = position + (positions[index+1] - position) * eased;
+    const time = (index * clientTickerStep + clientTickerHold + progress * clientTickerSlide) / clientTickerDuration;
+    return `${distance.toFixed(7)} ${(time * 100).toFixed(6)}%`;
+  }));
+  return `linear(${positions[0]} 0%, ${stops.join(", ")})`;
+}
+
 const clientTickerStyle = {
   "--client-ticker-count": clientLogos.length,
   "--client-ticker-duration": `${clientTickerDuration}ms`,
-  "--client-ticker-timing": `linear(0 0%, ${clientTickerStops.join(", ")})`,
+  "--client-ticker-timing": clientTickerTiming(Array.from({length:clientLogos.length+1},(_,index)=>index/clientLogos.length)),
 };
 
 function balanceClientLogoGaps(track, repeatTrack) {
@@ -68,7 +72,7 @@ function balanceClientLogoGaps(track, repeatTrack) {
     return (slotWidth - logo.getBoundingClientRect().width) / 2;
   });
   const averageGap = 2 * margins.reduce((total,margin)=>total + margin,0) / margins.length;
-  const gutter = Math.min(6, track.getBoundingClientRect().width / logos.length * .02);
+  const gutter = Math.min(6, logos[0].parentElement.getBoundingClientRect().width * .02);
   const limits = margins.map(margin=>Math.max(0, margin - gutter));
 
   // Distribute the free space over the entire loop, including its seam.
@@ -85,6 +89,17 @@ function balanceClientLogoGaps(track, repeatTrack) {
     const position = `${offset}px`;
     logo.style.setProperty("--client-logo-offset", position);
     repeats[i].style.setProperty("--client-logo-offset", position);
+
+    if(logo.hasAttribute("data-compact-logo")) {
+      const edgeAdjustment = space=>Math.min(18, Math.max(0, space - 12) * .28);
+      const positions = Array(logos.length).fill(0);
+      // A logo is last when its group starts four slots earlier.
+      positions[i] = -edgeAdjustment(margins[i] + offset) / 100;
+      positions[(i+logos.length-4)%logos.length] = edgeAdjustment(margins[i] - offset) / 100;
+      const timing = clientTickerTiming([...positions,positions[0]]);
+      logo.style.setProperty("--client-logo-edge-timing", timing);
+      repeats[i].style.setProperty("--client-logo-edge-timing", timing);
+    }
   });
 }
 
@@ -314,8 +329,8 @@ function ThemeToggle() {
           ],
         },
         {
-          duration: 650,
-          easing: "cubic-bezier(.22,1,.36,1)",
+          duration: 800,
+          easing: "cubic-bezier(.4,0,.2,1)",
           fill: "both",
           pseudoElement: "::view-transition-new(root)",
         }
@@ -707,7 +722,7 @@ export default function PlayonPage({allProjects=false}){
    </div>
    <div className="ticker project-ticker" ref={clientTicker} style={clientTickerStyle}>
     {[0,1].map(i=><div key={i} aria-hidden={i===1?true:undefined}>
-     {clientLogos.map(([name,logo,scale])=><span key={name} style={{"--client-logo-scale":scale,"--client-logo-ratio":logo.width/logo.height}}><Image src={logo} alt={i===0?name:""} unoptimized/></span>)}
+     {clientLogos.map(([name,logo,scale])=><span key={name} style={{"--client-logo-scale":scale,"--client-logo-ratio":logo.width/logo.height}}><Image src={logo} alt={i===0?name:""} data-compact-logo={logo.width<logo.height?true:undefined} unoptimized/></span>)}
     </div>)}
    </div>
   </section>
@@ -725,7 +740,7 @@ export default function PlayonPage({allProjects=false}){
       type="button"
       aria-pressed={selectedCategory===category}
       onClick={()=>selectCategory(category)}
-    >{category ?? "All work"}</button>)}
+    >{category ?? (allProjects ? "All work" : "Selected")}</button>)}
    </div>
    <div ref={workGrid} className="grid md:grid-cols-2 gap-4 work-gallery-grid">{visibleProjects.map(({title,services,description},i)=>
     <button key={title} className="work-project text-left" style={{"--project-transition-name":`work-project-${i}`}} aria-label={`${title} ${services.join(" · ")}`} hidden={selectedCategory!==null && !services.includes(selectedCategory)} data-reveal={i % 2 === 0 ? "2" : "3"} onClick={()=>openProject(i)}>
