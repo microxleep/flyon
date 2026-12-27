@@ -21,8 +21,8 @@
  --nav-height:68px;
  --nav-button-height:38px;
  --nav-font-size:15px;
- --footer-background:var(--palette-ink);
- --footer-foreground:var(--palette-white);
+ --footer-background:var(--palette-white);
+ --footer-foreground:var(--palette-ink);
  --footer-primary:var(--primary);
 }
 :root[data-theme="dark"]{
@@ -433,7 +433,7 @@ footer .logo{width:min(100%,560px);height:auto}
 .logo-blocks use{transition:color .55s ease-out}
 .logo-blocks use:hover,.logo-blocks:focus-visible use{color:var(--palette-gold);transition-duration:0s}
 footer .btn-primary{width:fit-content;background:var(--footer-primary);color:var(--primary-foreground)}
-footer :focus-visible{outline-color:var(--footer-primary)}
+footer :focus-visible{outline-color:var(--focus-ring)}
 .footer-contact{
  display:grid;
  grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);
@@ -652,7 +652,7 @@ dialog :is(.lightbox-close,.lightbox-nav){pointer-events:var(--control-pointer,a
  .lightbox-gallery:has(.lightbox-scroll-hint) .lightbox-count{left:12px;transform:none}
  .lightbox-scroll-hint{right:12px}
 }
-dialog::backdrop{background:color-mix(in oklab,var(--footer-background) 78%,transparent);opacity:0;backdrop-filter:blur(0);transition:opacity var(--lightbox-duration,800ms) ease,backdrop-filter var(--lightbox-duration,800ms) ease}
+dialog::backdrop{background:color-mix(in oklab,var(--palette-ink) 78%,transparent);opacity:0;backdrop-filter:blur(0);transition:opacity var(--lightbox-duration,800ms) ease,backdrop-filter var(--lightbox-duration,800ms) ease}
 dialog[data-visible="true"]::backdrop{opacity:1;backdrop-filter:blur(8px)}
 body:has(dialog[open]){overflow:hidden}
 @media(min-width:768px) and (max-width:1023px){
