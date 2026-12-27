@@ -4,19 +4,19 @@ import {flushSync} from "react-dom";
 import Image from "next/image";
 import Link from "next/link";
 import HeroParticles from "./hero-particles";
-import {ArrowUp,ArrowUpRight,Asterisk,ChevronDown,ChevronLeft,ChevronRight,House,LayoutGrid,Menu,Minus,Moon,Palette,Plus,Sun,Telescope,Unplug,X} from "lucide-react";
+import {ArrowUp,ArrowUpRight,Asterisk,ChevronDown,ChevronLeft,ChevronRight,House,LayoutGrid,Mail,MapPin,Menu,MessageCircle,Minus,Moon,Palette,Plus,Sun,Telescope,Unplug,X} from "lucide-react";
 import nineCommLogo from "../client_logo/9COMM.svg";
 import bniLogo from "../client_logo/BNI.svg";
 import gojekLogo from "../client_logo/GOJEK.svg";
 import inkaLogo from "../client_logo/INKA.svg";
 import inluLogo from "../client_logo/INLU 2022.svg";
 import kementerianPuLogo from "../client_logo/KEMENTERIAN PU.svg";
-import kkiLogo from "../client_logo/KKI CONSULTING.svg";
+import kkiLogo from "../client_logo/kki-consulting.png";
 import matayaLogo from "../client_logo/MATAYA.svg";
 import mrtLogo from "../client_logo/MRT JAKARTA.svg";
 import pegadaianLogo from "../client_logo/PEGADAIAN.svg";
 import pertaminaLogo from "../client_logo/PERTAMINA.svg";
-import qcommLogo from "../client_logo/QCOMM.svg";
+import qcommLogo from "../client_logo/qcomm.png";
 import saratogaLogo from "../client_logo/SARATOGA.svg";
 import telkomselLogo from "../client_logo/TELKOMSEL.svg";
 import toeanLogo from "../client_logo/TOEAN.svg";
@@ -274,8 +274,12 @@ function formatVisitLabel(url) {
     return url;
   }
 }
-function Logo({href,onClick}) {
-  return <a href={href} onClick={onClick} className="logo" aria-label="playon home"/>;
+function Logo({href,onClick,interactive=false}) {
+  return <a href={href} onClick={onClick} className={interactive?"logo logo-blocks":"logo"} aria-label="playon home">
+    {interactive && <svg viewBox="155 120 2190 1452" aria-hidden="true">
+      {Array.from({length:13},(_,index)=><use key={index} href={`/playon-logo-01.svg#block-${index + 1}`}/>)}
+    </svg>}
+  </a>;
 }
 function ThemeToggle() {
   const activeTransition = useRef(null);
@@ -751,9 +755,26 @@ export default function PlayonPage({allProjects=false}){
   </section>
   </>}
  </main>
- <footer className="blockSection" id="contact" tabIndex={-1}><div className="label" data-reveal="0"><span className="section-number">05</span> / Contact</div><h2 data-reveal="1">Let’s talk</h2>
- <a className="btn btn-primary" data-reveal="2" href="mailto:hello@playon.studio">hello@playon.studio <ArrowUpRight size={19} strokeWidth={1.9} aria-hidden="true"/></a>
- <div className="mt-24 flex flex-wrap items-center gap-4" data-reveal="3"><Logo href={allProjects?"/#home":"#home"} onClick={scrollToSection}/><a className="ml-auto flex gap-2" href={allProjects?"#work":"#home"} onClick={scrollToSection}>Back to top <ArrowUp size={19} strokeWidth={1.9} aria-hidden="true"/></a></div>
+ <footer className="blockSection" id="contact" tabIndex={-1}>
+ <div className="label" data-reveal="0"><span className="section-number">05</span> / Contact</div>
+ <h2 data-reveal="1">Get in touch</h2>
+ <div className="footer-contact">
+  <div data-reveal="2"><Logo href={allProjects?"/#home":"#home"} onClick={scrollToSection} interactive/></div>
+  <div className="footer-contact-details" data-reveal="3">
+  <ul className="footer-contact-links" role="list">
+   <li><a href="https://www.google.com/maps/search/?api=1&query=Jakarta%2C%20Indonesia"><MapPin size={20} aria-hidden="true"/>Jakarta, Indonesia</a></li>
+   <li><a href="https://wa.me/6281807578063"><MessageCircle size={20} aria-hidden="true"/>+62 81807578063</a></li>
+   <li><a href="mailto:playon.studio@gmail.com"><Mail size={20} aria-hidden="true"/>playon.studio@gmail.com</a></li>
+  </ul>
+  <a className="btn btn-dark footer-back-top" href={allProjects?"#work":"#home"} onClick={scrollToSection} aria-label="Back to top">
+   <ArrowUp size={19} strokeWidth={2.5} aria-hidden="true"/>
+   <span className="footer-back-top-tooltip" aria-hidden="true">Back to top</span>
+   <span className="footer-back-top-trails" aria-hidden="true">
+    {[0, 800, 1600].map(offset=><span key={offset} style={{animationDelay:`-${offset}ms`}}><ArrowUp size={19} strokeWidth={2.5}/></span>)}
+   </span>
+  </a>
+  </div>
+ </div>
  {!allProjects && <div className="ticker footer-ticker" aria-hidden="true" data-reveal="0">{[0,1].map(i=><div key={i}>{services.map(([t])=><span key={t}>{t}<Asterisk /></span>)}</div>)}</div>}
  <div className="footer-meta">
   <small>© 2026 Playon. All rights reserved.</small>
