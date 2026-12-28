@@ -751,7 +751,16 @@ export default function PlayonPage({allProjects=false}){
   </section>
   <section id="about" className="blockSection" tabIndex={-1}>
    <div className="label" data-reveal="0"><span className="section-number">04</span> / About Playon</div><h2 data-reveal="1">Play is our process</h2>
-   <p className="max-w-3xl text-xl md:text-3xl" data-reveal="2">We’re a creative design studio working with founders and marketing teams. We start with a conversation, explore ideas through sketches and prototypes, then test them where people will see them — on a shelf, on a screen, or out in the street.</p>
+   <p className="max-w-3xl text-xl md:text-3xl lg:max-w-[52rem]" data-reveal="2">
+    Established in 2020, we are a creative design studio<br className="hidden lg:block"/>{" "}
+    dedicated to transforming ideas into meaningful<br className="hidden lg:block"/>{" "}
+    visual experiences. From branding to visual identity<br className="hidden lg:block"/>{" "}
+    and corporate reporting, we specialize in creating<br className="hidden lg:block"/>{" "}
+    high-quality annual reports and sustainability reports<br className="hidden lg:block"/>{" "}
+    that balance visual appeal, clarity, and purpose.<br className="hidden lg:block"/>{" "}
+    We believe creativity thrives through exploration and<br className="hidden lg:block"/>{" "}
+    experimentation, because <strong className="whitespace-nowrap text-[color:var(--palette-gold)]">we love to play</strong>.
+   </p>
   </section>
   </>}
  </main>
