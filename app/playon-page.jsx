@@ -718,7 +718,7 @@ export default function PlayonPage({allProjects=false}){
   </>}
   <section id="work" className="blockSection" tabIndex={-1}>
    {allProjects? <>
-    <Link className="projects-back" href="/#work" data-reveal="0"><House size={19} strokeWidth={1.9} aria-hidden="true"/>Back</Link>
+    <Link className="projects-back" href="/#work" data-reveal="0"><House size={19} strokeWidth={1.9} aria-hidden="true"/><span>Back</span></Link>
     <h1 data-reveal="1">What we've done</h1>
    </>: <>
     <div className="label" data-reveal="0"><span className="section-number">02</span> / Selected work</div><h2 data-reveal="1">Explore our work</h2>
@@ -775,7 +775,7 @@ export default function PlayonPage({allProjects=false}){
   </a>
   </div>
  </div>
- {!allProjects && <div className="ticker footer-ticker" aria-hidden="true" data-reveal="0">{[0,1].map(i=><div key={i}>{services.map(([t])=><span key={t}>{t}<Asterisk /></span>)}</div>)}</div>}
+ <div className="ticker footer-ticker" aria-hidden="true" data-reveal="0">{[0,1].map(i=><div key={i}>{services.map(([t])=><span key={t}>{t}<Asterisk /></span>)}</div>)}</div>
  <div className="footer-meta">
   <small>© 2026 Playon. All rights reserved.</small>
   <span>Creative Design Studio</span>
