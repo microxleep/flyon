@@ -679,17 +679,24 @@ export default function PlayonPage({allProjects=false}){
    };
    sectionScrollFrame.current=window.requestAnimationFrame(animateScroll);
  };
+ const backToTop=<a className="btn btn-dark footer-back-top" href={allProjects?"#work":"#home"} onClick={scrollToSection} aria-label="Back to top">
+  <ArrowUp size={19} strokeWidth={2.5} aria-hidden="true"/>
+  <span className="footer-back-top-tooltip" aria-hidden="true">Back to top</span>
+  <span className="footer-back-top-trails" aria-hidden="true">
+   {[0, 800, 1600].map(offset=><span key={offset} style={{animationDelay:`-${offset}ms`}}><ArrowUp size={19} strokeWidth={2.5}/></span>)}
+  </span>
+ </a>;
  return <>
  <header onClick={e=>{if(e.target.closest("a"))setMenu(false)}}>
   <Logo href={allProjects?"/#home":"#home"} onClick={scrollToSection}/>
-  <nav ref={navRef} className={menu?"open":""}>{["Work","Services","About","Contact"].map(t=>{
+  <nav id="site-navigation" ref={navRef} className={menu?"open":""}>{["Work","Services","About","Contact"].map(t=>{
     const href="#"+t.toLowerCase();
     return <a key={t} href={allProjects?`/${href}`:href} onClick={scrollToSection} aria-current={activeSection===href?"location":undefined}>{t}</a>;
   })}</nav>
   <div className="nav-actions">
     <ThemeToggle/>
     <a className="btn btn-dark" href={allProjects?"/#contact":"#contact"} onClick={scrollToSection}>Let’s talk</a>
-    <button className="md:hidden nav-menu" aria-label="Toggle menu" aria-expanded={menu} onClick={()=>setMenu(!menu)}>{menu?<X size={24} strokeWidth={1.9} aria-hidden="true"/>:<Menu size={24} strokeWidth={1.9} aria-hidden="true"/>}</button>
+    <button type="button" className="md:hidden nav-menu" aria-label={menu?"Close menu":"Open menu"} aria-controls="site-navigation" aria-expanded={menu} onClick={()=>setMenu(!menu)}>{menu?<X size={24} strokeWidth={1.9} aria-hidden="true"/>:<Menu size={24} strokeWidth={1.9} aria-hidden="true"/>}</button>
   </div>
  </header>
  <main className={allProjects?"projects-page":undefined}>
@@ -711,7 +718,10 @@ export default function PlayonPage({allProjects=false}){
    </div>
    <div className="ticker project-ticker" ref={clientTicker} style={clientTickerStyle}>
     {[0,1].map(i=><div key={i} aria-hidden={i===1?true:undefined}>
-     {clientLogos.map(([name,logo,scale])=><span key={name} style={{"--client-logo-scale":scale,"--client-logo-ratio":logo.width/logo.height}}><Image src={logo} alt={i===0?name:""} unoptimized/></span>)}
+     {clientLogos.map(([name,logo,scale])=>{
+      const ratio=logo.width/logo.height;
+      return <span key={name} style={{"--client-logo-scale":scale,"--client-logo-ratio":ratio,"--client-logo-mobile-scale":Math.sqrt(ratio*scale)}}><Image src={logo} alt={i===0?name:""} unoptimized/></span>;
+     })}
     </div>)}
    </div>
   </section>
@@ -731,7 +741,7 @@ export default function PlayonPage({allProjects=false}){
       onClick={()=>selectCategory(category)}
     >{category ?? (allProjects ? "All work" : "Selected")}</button>)}
    </div>
-   <div ref={workGrid} className="grid md:grid-cols-2 gap-4 work-gallery-grid">{visibleProjects.map(({title,services,description},i)=>
+   <div ref={workGrid} className={`grid md:grid-cols-2 gap-4 work-gallery-grid${!allProjects && selectedCategory===null?" work-gallery-selected":""}`}>{visibleProjects.map(({title,services,description},i)=>
     <button key={title} className="work-project text-left" style={{"--project-transition-name":`work-project-${i}`}} aria-label={`${title} ${services.join(" · ")}`} hidden={selectedCategory!==null && !services.includes(selectedCategory)} data-reveal={i % 2 === 0 ? "2" : "3"} onClick={()=>openProject(i)}>
      <Artwork id={i}/>
      <div className="project-card-overlay">
@@ -766,7 +776,10 @@ export default function PlayonPage({allProjects=false}){
  </main>
  <footer className="blockSection" id="contact" tabIndex={-1}>
  <div className="label" data-reveal="0"><span className="section-number">05</span> / Contact</div>
- <h2 data-reveal="1">Get in touch</h2>
+ <div className="footer-heading" data-reveal="1">
+  <h2>Get in touch</h2>
+  {backToTop}
+ </div>
  <div className="footer-contact">
   <div data-reveal="2"><Logo href={allProjects?"/#home":"#home"} onClick={scrollToSection} interactive/></div>
   <div className="footer-contact-details" data-reveal="3">
@@ -775,13 +788,7 @@ export default function PlayonPage({allProjects=false}){
    <li><a href="https://wa.me/6281807578063"><MessageCircle size={20} aria-hidden="true"/>+62 81807578063</a></li>
    <li><a href="mailto:playon.studio@gmail.com"><Mail size={20} aria-hidden="true"/>playon.studio@gmail.com</a></li>
   </ul>
-  <a className="btn btn-dark footer-back-top" href={allProjects?"#work":"#home"} onClick={scrollToSection} aria-label="Back to top">
-   <ArrowUp size={19} strokeWidth={2.5} aria-hidden="true"/>
-   <span className="footer-back-top-tooltip" aria-hidden="true">Back to top</span>
-   <span className="footer-back-top-trails" aria-hidden="true">
-    {[0, 800, 1600].map(offset=><span key={offset} style={{animationDelay:`-${offset}ms`}}><ArrowUp size={19} strokeWidth={2.5}/></span>)}
-   </span>
-  </a>
+  {backToTop}
   </div>
  </div>
  <div className="ticker footer-ticker" aria-hidden="true" data-reveal="0">{[0,1].map(i=><div key={i}>{services.map(([t])=><span key={t}>{t}<Asterisk /></span>)}</div>)}</div>
