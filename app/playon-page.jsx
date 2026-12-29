@@ -22,6 +22,66 @@ import telkomselLogo from "../client_logo/TELKOMSEL.svg";
 import toeanLogo from "../client_logo/TOEAN.svg";
 import undpLogo from "../client_logo/UNDP.svg";
 import valeLogo from "../client_logo/VALE INDONESIA.svg";
+import inkaCover from "../client_design/inka/01-cover-mockup.webp";
+import inkaOpenBook from "../client_design/inka/02-open-book-mockup.webp";
+import inkaVisualShowcase from "../client_design/inka/03-visual-showcase.webp";
+import inkaEditorialShowcase from "../client_design/inka/04-editorial-showcase.webp";
+import valeCover from "../client_design/vale/01-cover-mockup.webp";
+import valeOpenBook from "../client_design/vale/02-open-book-mockup.webp";
+import valeVisualShowcase from "../client_design/vale/03-visual-showcase.webp";
+import valeEditorialShowcase from "../client_design/vale/04-editorial-showcase.webp";
+import pertaminaCover from "../client_design/pertamina-patra-niaga/01-cover-mockup.webp";
+import pertaminaOpenBook from "../client_design/pertamina-patra-niaga/02-open-book-mockup.webp";
+import pertaminaVisualShowcase from "../client_design/pertamina-patra-niaga/03-visual-showcase.webp";
+import pertaminaEditorialShowcase from "../client_design/pertamina-patra-niaga/04-editorial-showcase.webp";
+import pertamina2020Cover from "../client_design/pertamina/sr_2020/01-cover-mockup.webp";
+import pertamina2020OpenBook from "../client_design/pertamina/sr_2020/02-open-book-mockup.webp";
+import pertamina2020VisualShowcase from "../client_design/pertamina/sr_2020/03-visual-showcase.webp";
+import pertamina2020EditorialShowcase from "../client_design/pertamina/sr_2020/04-editorial-showcase.webp";
+import mrtAnnualReportCover from "../client_design/mrt-jakarta/ar_2021/01-cover-mockup.webp";
+import mrtAnnualReportOpenBook from "../client_design/mrt-jakarta/ar_2021/02-open-book-mockup.webp";
+import mrtAnnualReportVisualShowcase from "../client_design/mrt-jakarta/ar_2021/03-visual-showcase.webp";
+import mrtAnnualReportEditorialShowcase from "../client_design/mrt-jakarta/ar_2021/04-editorial-showcase.webp";
+import mrt2022Cover from "../client_design/mrt-jakarta/ar_2022/01-cover-mockup.webp";
+import mrt2022OpenBook from "../client_design/mrt-jakarta/ar_2022/02-open-book-mockup.webp";
+import mrt2022VisualShowcase from "../client_design/mrt-jakarta/ar_2022/03-visual-showcase.webp";
+import mrt2022EditorialShowcase from "../client_design/mrt-jakarta/ar_2022/04-editorial-showcase.webp";
+import bniReportCover from "../client_design/bni/sr_2023/01-cover-mockup.webp";
+import bniReportOpenBook from "../client_design/bni/sr_2023/02-open-book-mockup.webp";
+import bniReportVisualShowcase from "../client_design/bni/sr_2023/03-visual-showcase.webp";
+import bniReportEditorialShowcase from "../client_design/bni/sr_2023/04-editorial-showcase.webp";
+import bni2024Cover from "../client_design/bni/sr_2024/01-cover-mockup.webp";
+import bni2024OpenBook from "../client_design/bni/sr_2024/02-open-book-mockup.webp";
+import bni2024VisualShowcase from "../client_design/bni/sr_2024/03-visual-showcase.webp";
+import bni2024EditorialShowcase from "../client_design/bni/sr_2024/04-editorial-showcase.webp";
+import bni2025Cover from "../client_design/bni/sr_2025/01-cover-mockup.webp";
+import bni2025OpenBook from "../client_design/bni/sr_2025/02-open-book-mockup.webp";
+import bni2025VisualShowcase from "../client_design/bni/sr_2025/03-visual-showcase.webp";
+import bni2025EditorialShowcase from "../client_design/bni/sr_2025/04-editorial-showcase.webp";
+import telkomsel2024Cover from "../client_design/telkomsel/sr_2024/01-cover-mockup.webp";
+import telkomsel2024OpenBook from "../client_design/telkomsel/sr_2024/02-open-book-mockup.webp";
+import telkomsel2024VisualShowcase from "../client_design/telkomsel/sr_2024/03-visual-showcase.webp";
+import telkomsel2024EditorialShowcase from "../client_design/telkomsel/sr_2024/04-editorial-showcase.webp";
+import pegadaian2025Cover from "../client_design/pegadaian/sr_2025/01-cover-mockup.webp";
+import pegadaian2025OpenBook from "../client_design/pegadaian/sr_2025/02-open-book-mockup.webp";
+import pegadaian2025VisualShowcase from "../client_design/pegadaian/sr_2025/03-visual-showcase.webp";
+import pegadaian2025EditorialShowcase from "../client_design/pegadaian/sr_2025/04-editorial-showcase.webp";
+import impack2024Cover from "../client_design/impack-pratama/sr_2024/01-cover-mockup.webp";
+import impack2024OpenBook from "../client_design/impack-pratama/sr_2024/02-open-book-mockup.webp";
+import impack2024VisualShowcase from "../client_design/impack-pratama/sr_2024/03-visual-showcase.webp";
+import impack2024EditorialShowcase from "../client_design/impack-pratama/sr_2024/04-editorial-showcase.webp";
+import saratoga2025Cover from "../client_design/saratoga/sr_2025/01-cover-tablet.webp";
+import saratoga2025PdfReader from "../client_design/saratoga/sr_2025/02-pdf-reader.webp";
+import saratoga2025TabletShowcase from "../client_design/saratoga/sr_2025/03-tablet-showcase.webp";
+import saratoga2025EditorialShowcase from "../client_design/saratoga/sr_2025/04-editorial-showcase.webp";
+import vale2023Cover from "../client_design/vale/sr_2023/01-cover-tablet.webp";
+import vale2023PdfReader from "../client_design/vale/sr_2023/02-pdf-reader.webp";
+import vale2023TabletShowcase from "../client_design/vale/sr_2023/03-tablet-showcase.webp";
+import vale2023EditorialShowcase from "../client_design/vale/sr_2023/04-editorial-showcase.webp";
+import performanceDialogueCover from "../client_design/kementerian-pu/dialog-kinerja-2023/01-cover-mockup.webp";
+import performanceDialogueOpenBook from "../client_design/kementerian-pu/dialog-kinerja-2023/02-open-book-mockup.webp";
+import performanceDialogueShowcase from "../client_design/kementerian-pu/dialog-kinerja-2023/03-visual-showcase.webp";
+import performanceDialogueEditorial from "../client_design/kementerian-pu/dialog-kinerja-2023/04-editorial-showcase.webp";
 
 const clientLogos = [
   ["9COMM", nineCommLogo, 1.15],
@@ -204,11 +264,11 @@ function RotatingHighlight() {
 }
 
 const services = [
-  ["Brand Identity","From naming and positioning to logos, typography and brand guidelines, we build a visual language your team can use every day."],
-  ["Packaging Design","We develop packaging concepts, illustrations, label systems and print-ready artwork across your product range."],
-  ["Web Design","We map user journeys, prototype interactions and create responsive websites with reusable design components."],
-  ["Motion Design","We bring identities to life with animated logos, product loops and motion guidelines for digital channels."],
-  ["Art Direction","We shape campaign concepts, plan shoots and direct photography and illustration across print and digital."],
+  ["Brand Concept","Developing creative concepts that define a brand's vision, personality, and direction. Building a strong foundation that communicates the brand's values and creates a meaningful connection with its audience."],
+  ["Visual Identity","Creating distinctive visual elements that establish a consistent and recognizable brand presence. From logos to color systems and typography, every detail is carefully crafted to reflect the brand's character."],
+  ["Documentation","Capturing important moments, activities, and events through compelling visual documentation. Delivering high-quality photographs and videos that preserve meaningful stories and communicate them effectively."],
+  ["Motion Graphic","Bringing ideas to life through engaging animations and dynamic visual storytelling. Combining movement, typography, and visual elements to create impactful content that captures attention."],
+  ["Material Publication","Designing informative and visually appealing materials for print and digital publications. Ensuring every layout communicates information clearly while maintaining visual consistency and professional aesthetics."],
 ];
 const projects = [
   {
@@ -257,7 +317,271 @@ const projects = [
     services: ["Web Design"],
     description: "Tideway is a coastal travel concept with a flowing visual identity and ocean-inspired colors. A wave motif guides the eye between destination photographs, town names, and short itinerary notes. The main browse page groups trips by coast and makes the key information easy to scan.\n\nEach destination page brings maps, photographs, and travel details into one place. On mobile, the shoreline imagery gives way to concise sections for getting there, choosing a route, and finding places to stop, making the guide useful while someone is already on the move.",
   },
+  {
+    title: "Stepping Forward with Integrity and Excellence",
+    lightboxTitle: <>Stepping Forward with<br/>Integrity and Excellence</>,
+    client: "PT Inka Indonesia",
+    year: 2025,
+    services: ["Material Publication"],
+    featured: true,
+    cover: inkaCover,
+    resultUrl: "https://ppid-cms.inka.co.id/uploads/AR_INKA_2025_OK_d23fe1b584.pdf",
+    resultLabel: "Annual Report 2025 (PDF)",
+    description: "The visual concept for INKA's 2025 Annual Report is designed to capture the spirit of INKA: progressive, reliable, and future-oriented. Through a refined visual approach, this annual report reflects the company's commitment to continuous growth, operational excellence, and sustainable development. More than a medium for presenting achievements and milestones, it is crafted as a compelling visual narrative that is not just read, but also leaves a lasting impression.\n\nStepping Forward with Integrity and Excellence represents INKA's spirit of moving forward with integrity, delivering excellent performance, and driving Indonesia's future. It embodies the company's dedication to upholding strong values, embracing innovation, and strengthening its role in advancing the nation's railway industry. Every element of the visual concept reflects INKA's commitment to progress and its determination to take confident steps toward a more connected, resilient, and prosperous future.",
+    italicPhrase: "Stepping Forward with Integrity and Excellence",
+    gallery: [
+      {src:inkaOpenBook.src,alt:"INKA annual report open to the company performance overview"},
+      {src:inkaVisualShowcase.src,alt:"Open INKA annual report spreads arranged on an oak table"},
+      {src:inkaEditorialShowcase.src,alt:"Editorial grid of INKA annual report spreads"},
+    ],
+  },
+  {
+    title: "Strengthening Foundation for Sustainable Growth",
+    lightboxTitle: <>Strengthening Foundation<br/>for Sustainable Growth</>,
+    client: "PT Vale Indonesia",
+    year: 2025,
+    services: ["Material Publication"],
+    featured: true,
+    cover: valeCover,
+    resultUrl: "https://minedocs.com/32/PT-Vale-Indonesia-AR-12312025.pdf",
+    resultLabel: "Annual Report 2025 (PDF)",
+    description: "The visual concept for Vale Indonesia's 2025 Annual Report is built on the idea that design goes beyond aesthetics. It is a thoughtful process of transforming ideas and information into meaningful visual experiences that capture attention, deliver clear messages, and create a lasting impression. Through carefully structured layouts, well-defined information hierarchy, and relevant visual elements, every aspect of the report is designed to communicate Vale Indonesia's journey, achievements, and commitment to sustainable growth throughout 2025.\n\nStrengthening Foundation for Sustainable Growth reflects Vale Indonesia's dedication to building a stronger foundation for long-term progress. The visual approach translates this vision into a cohesive narrative, highlighting the importance of solid fundamentals, continuous improvement, and strategic development. Each visual element works together to present a clear picture of the company's performance while reinforcing its commitment to creating sustainable value for the future.",
+    italicPhrase: "Strengthening Foundation for Sustainable Growth",
+    gallery: [
+      {src:valeOpenBook.src,alt:"Vale annual report open to the Access to the Company spread"},
+      {src:valeVisualShowcase.src,alt:"Open Vale annual report spreads arranged on limestone"},
+      {src:valeEditorialShowcase.src,alt:"Editorial grid of Vale annual report spreads"},
+    ],
+  },
+  {
+    title: "Sustaining Energy through Resilience",
+    lightboxTitle: <>Sustaining Energy<br/>through Resilience</>,
+    client: "PT Pertamina Patra Niaga",
+    year: 2025,
+    services: ["Material Publication"],
+    featured: true,
+    cover: pertaminaCover,
+    resultUrl: "https://pertaminapatraniaga.com/file/files/2026/09/laporan-sustainability-2025.pdf",
+    resultLabel: "Sustainability Report 2025 (PDF)",
+    description: "The visual concept for Pertamina Patra Niaga's 2025 Sustainability Report, titled Sustaining Energy Through Resilience, is developed through a combination of operational illustrations and modular infographic elements. This visual approach aims to present ESG achievements, sustainability initiatives, and operational performance in a clear, structured, and professional manner. By transforming complex data into accessible visual narratives, the design helps communicate the company's sustainability progress while highlighting its role in maintaining reliable and responsible energy distribution.\n\nThrough carefully structured layouts, relevant industrial illustrations, and informative data visualizations, every element is designed to strengthen the clarity and consistency of the report. The visual language reflects Pertamina Patra Niaga's commitment to environmental responsibility, social development, and sound corporate governance. Together, these elements illustrate how operational resilience and sustainable practices contribute to securing energy continuity and creating long-term value for the future.",
+    italicPhrase: "Sustaining Energy Through Resilience",
+    gallery: [
+      {src:pertaminaOpenBook.src,alt:"Pertamina Patra Niaga sustainability report open to a coastal panorama"},
+      {src:pertaminaVisualShowcase.src,alt:"Four open Pertamina Patra Niaga sustainability report spreads on slate-gray concrete"},
+      {src:pertaminaEditorialShowcase.src,alt:"Editorial grid of Pertamina Patra Niaga sustainability report spreads"},
+    ],
+  },
+  {
+    title: "Synergy and Innovation to Develop the Nation",
+    client: "PT MRT Jakarta",
+    year: 2021,
+    services: ["Material Publication"],
+    featured: true,
+    cover: mrtAnnualReportCover,
+    resultUrl: "https://beweb-dev.jakartamrt.co.id/middleware/media/uploads/202973486ba06ac225d11f610a365b2c_42d3585897.pdf",
+    resultLabel: "Annual Report 2021 (PDF)",
+    description: "The visual concept for MRT Jakarta's 2021 Annual Report, titled Synergy and Innovation to Develop the Nation, reflects the company's commitment to advancing urban mobility through collaboration, innovation, and continuous development. The design represents MRT Jakarta's journey in strengthening public transportation infrastructure while creating a more integrated, efficient, and sustainable urban transportation system. Through a modern and structured visual approach, the report presents the company's achievements, operational progress, and strategic initiatives throughout 2021.\n\nThe visual direction emphasizes the importance of synergy and innovation in shaping the future of Indonesia's transportation landscape. By incorporating contemporary graphic elements, well-organized layouts, and relevant visual representations, the report transforms corporate information into an engaging and accessible visual narrative. Each element reflects MRT Jakarta's dedication to connecting communities, supporting urban development, and contributing to the nation's progress through reliable and sustainable public transportation.",
+    italicPhrase: "Synergy and Innovation to Develop the Nation",
+    gallery: [
+      {src:mrtAnnualReportOpenBook.src,alt:"MRT Jakarta annual report open to a management report spread with two trains"},
+      {src:mrtAnnualReportVisualShowcase.src,alt:"Four open MRT Jakarta annual report spreads on a silver studio surface"},
+      {src:mrtAnnualReportEditorialShowcase.src,alt:"Editorial grid of MRT Jakarta annual report spreads"},
+    ],
+  },
+  {
+    title: "Thriving Through Transformation",
+    lightboxTitle: <>Thriving Through<br/>Transformation</>,
+    client: "PT MRT Jakarta",
+    year: 2022,
+    services: ["Material Publication"],
+    featured: true,
+    cover: mrt2022Cover,
+    resultUrl: "https://beweb-dev.jakartamrt.co.id/middleware/media/uploads/b6e9d263116b95b579f35b732af90ca7_ee787d45c1.pdf",
+    resultLabel: "Annual Report 2022 (PDF)",
+    description: "Transformation is more than adapting to change; it is about creating new opportunities for growth and progress. This philosophy shapes MRT Jakarta's 2022 Annual Report, Thriving Through Transformation, which documents the company's achievements, strategic developments, and ongoing efforts to strengthen urban mobility throughout 2022. It reflects MRT Jakarta's commitment to enhancing public transportation services, expanding connectivity, and building a more integrated transportation network for the people of Jakarta.\n\nTo bring this story to life, the report adopts a dynamic visual direction that combines modern aesthetics, clear information hierarchy, and engaging graphic compositions. Each element is carefully arranged to communicate information effectively while maintaining a consistent and professional visual identity. The result is a visual representation of MRT Jakarta's evolving journey, highlighting its resilience, forward-thinking mindset, and dedication to shaping a better transportation future.",
+    italicPhrase: "Thriving Through Transformation",
+    gallery: [
+      {src:mrt2022OpenBook.src,alt:"MRT Jakarta 2022 annual report open to a certification spread with a train photograph"},
+      {src:mrt2022VisualShowcase.src,alt:"Open MRT Jakarta 2022 annual report spreads arranged diagonally on a sage background"},
+      {src:mrt2022EditorialShowcase.src,alt:"Grid of eight pages from the MRT Jakarta 2022 annual report"},
+    ],
+  },
+  {
+    title: "Moving Towards a Sustainable Future",
+    lightboxTitle: <>Moving Towards<br/>a Sustainable Future</>,
+    client: "PT Bank Negara Indonesia",
+    year: 2023,
+    services: ["Material Publication"],
+    featured: true,
+    cover: bniReportCover,
+    resultUrl: "https://www.bni.co.id/Portals/1/BNI/Perusahaan/HubunganInvestor/Docs/SR-BNI-2023-INA-final_highres.pdf",
+    resultLabel: "Sustainability Report 2023 (PDF)",
+    description: "Moving towards a sustainable future requires a strong commitment to responsible growth, continuous innovation, and meaningful impact. This philosophy is reflected in BNI's 2023 Sustainability Report, Moving Towards a Sustainable Future, which highlights the company's efforts in integrating sustainability into its business strategy and operations. Through various initiatives and responsible banking practices, the report showcases BNI's progress in creating long-term value while contributing to economic development, social well-being, and environmental preservation throughout 2023.\n\nA clean and contemporary design approach brings these sustainability commitments into a cohesive visual narrative. By combining structured layouts, relevant imagery, and informative data visualizations, complex ESG information is presented in a clear, engaging, and accessible manner. Every visual element is carefully developed to communicate BNI's sustainability achievements while reinforcing its commitment to responsible business practices, inclusive growth, and a more sustainable future.",
+    italicPhrase: "Moving Towards a Sustainable Future",
+    gallery: [
+      {src:bniReportOpenBook.src,alt:"BNI 2023 sustainability report open to the teal company profile spread"},
+      {src:bniReportVisualShowcase.src,alt:"Four open BNI sustainability report chapter spreads on terracotta"},
+      {src:bniReportEditorialShowcase.src,alt:"Grid of eight pages from the BNI 2023 sustainability report"},
+    ],
+  },
+  {
+    title: "Strong Bonds, Great Impact",
+    cardTitle: <>Strong Bonds,<br/>Great Impact</>,
+    client: "PT Bank Negara Indonesia",
+    year: 2024,
+    services: ["Material Publication"],
+    featured: true,
+    cover: bni2024Cover,
+    resultUrl: "https://www.bni.co.id/Portals/1/BNI/Perusahaan/HubunganInvestor/Docs/SR-BNI-2024-ENG.pdf",
+    resultLabel: "Sustainability Report 2024 (PDF)",
+    description: "BNI’s 2024 Sustainability Report, titled Strong Bonds, Great Impact, highlights the importance of building strong relationships and meaningful collaborations in creating a sustainable future. As one of Indonesia’s leading financial institutions, BNI continues to strengthen its commitment to responsible banking by fostering connections with customers, communities, business partners, and other stakeholders.\n\nThroughout 2024, BNI’s sustainability initiatives focused on creating positive and lasting impacts across economic, social, and environmental dimensions. Through responsible business practices, community empowerment, and sustainable financial solutions, BNI strives to turn strong partnerships into meaningful progress, reinforcing its role in supporting inclusive growth and a more sustainable Indonesia.",
+    italicPhrase: "Strong Bonds, Great Impact",
+    gallery: [
+      {src:bni2024OpenBook.src,alt:"BNI 2024 sustainability report open to the customer satisfaction survey"},
+      {src:bni2024VisualShowcase.src,alt:"Four open BNI 2024 sustainability report chapter spreads arranged in a grid"},
+      {src:bni2024EditorialShowcase.src,alt:"Editorial grid of pages from the BNI 2024 sustainability report"},
+    ],
+  },
+  {
+    title: "Value Creation for Greater Impacts",
+    cardTitle: <>Value Creation<br/>for Greater Impacts</>,
+    client: "PT Bank Negara Indonesia",
+    year: 2025,
+    services: ["Material Publication"],
+    featured: true,
+    cover: bni2025Cover,
+    resultUrl: "https://www.bni.co.id/Portals/1/BNI/Perusahaan/HubunganInvestor/Docs/SR-BNI-2025-ENG.pdf",
+    resultLabel: "Sustainability Report 2025 (PDF)",
+    description: "BNI’s 2025 Sustainability Report, titled Value Creation for Greater Impacts, reflects the bank’s commitment to creating meaningful value that goes beyond today’s achievements. Through responsible business practices and sustainable financial initiatives, BNI continues to transform opportunities into lasting contributions for people, businesses, and the environment. Because the best value isn't just made today, but keeps growing through every opportunity that opens up the future for the next generation.\n\nBehind every smile, there is hope. Behind every creation, a more meaningful future is made. Guided by this spirit, BNI strives to strengthen its positive impact through inclusive growth, community empowerment, environmental responsibility, and meaningful partnerships. By bringing people and opportunities together, BNI believes that every step taken today can create greater value and shape a more sustainable future for generations to come.",
+    italicPhrase: "Value Creation for Greater Impacts",
+    gallery: [
+      {src:bni2025OpenBook.src,alt:"BNI 2025 sustainability report open to the performance highlights spread"},
+      {src:bni2025VisualShowcase.src,alt:"BNI 2025 sustainability report chapter spreads arranged diagonally on a slate-blue surface"},
+      {src:bni2025EditorialShowcase.src,alt:"Editorial grid of eight pages from the BNI 2025 sustainability report"},
+    ],
+  },
+  {
+    title: "Adapt",
+    client: "PT Pertamina (Persero)",
+    year: 2020,
+    services: ["Material Publication"],
+    featured: true,
+    cover: pertamina2020Cover,
+    resultUrl: "https://www.pertamina.com/file/files/2025/03/pertamina-sustainability-report-2020.pdf",
+    resultLabel: "Sustainability Report 2020 (PDF)",
+    description: "Pertamina’s 2020 Sustainability Report, titled Adapt., reflects the company’s commitment to navigating change and responding to evolving challenges while maintaining its focus on sustainable growth. Through continuous adaptation, innovation, and responsible business practices, Pertamina strives to strengthen its resilience and ensure that sustainability remains an integral part of its business journey.\n\nThe report embraces the concept of Adaptive Typography and Layered Illustration, combining cut-out visual techniques within the main typography with dynamic ecosystem illustrations. This approach brings Pertamina’s sustainability narrative to life in an artistic yet informative manner, visually representing the interconnected relationship between business, society, and the environment. Together, these elements communicate how the ability to adapt can create opportunities, inspire progress, and shape a more sustainable future.",
+    italicPhrase: "Adapt.",
+    gallery: [
+      {src:pertamina2020OpenBook.src,alt:"Pertamina 2020 sustainability report open to the pandemic response highlights"},
+      {src:pertamina2020VisualShowcase.src,alt:"Five open Pertamina 2020 sustainability report spreads arranged diagonally"},
+      {src:pertamina2020EditorialShowcase.src,alt:"Editorial grid of six pages from the Pertamina 2020 sustainability report"},
+    ],
+  },
+  {
+    title: "Building Sustainable Business, Winning the Hearts of Indonesians",
+    client: "PT Telkomsel Indonesia",
+    year: 2024,
+    services: ["Material Publication"],
+    featured: true,
+    cover: telkomsel2024Cover,
+    resultUrl: "https://www.telkomsel.com/sites/default/files/upload/Telkomsel-Sustainability-Report--2024-EN.pdf",
+    resultLabel: "Sustainability Report 2024 (PDF)",
+    description: "Telkomsel’s 2024 Sustainability Report, titled Building Sustainable Business, Winning the Hearts of Indonesians, highlights the company’s commitment to building a resilient and sustainable business while creating meaningful connections with people across Indonesia. By integrating sustainability into its business strategy, Telkomsel continues to strengthen its role in accelerating digital transformation, expanding connectivity, and delivering innovative solutions that create lasting value for society.\n\nCombining a sustainable business vision with a commitment to staying connected and winning the hearts of Indonesians through digital transformation, Telkomsel strives to create a positive impact that extends beyond technology. Through responsible business practices, digital inclusion, environmental initiatives, and community empowerment, the company aims to make connectivity more meaningful and accessible, bringing people closer to opportunities and shaping a more inclusive, connected, and sustainable future for Indonesia.",
+    italicPhrase: "Building Sustainable Business, Winning the Hearts of Indonesians",
+    gallery: [
+      {src:telkomsel2024OpenBook.src,alt:"Telkomsel 2024 sustainability report open to the Vision and Mission spread"},
+      {src:telkomsel2024VisualShowcase.src,alt:"Four open Telkomsel 2024 sustainability report chapter spreads arranged in a grid"},
+      {src:telkomsel2024EditorialShowcase.src,alt:"Editorial grid of eight pages from the Telkomsel 2024 sustainability report"},
+    ],
+  },
+  {
+    title: "Inclusive Innovation, Sustainable Impact",
+    client: "PT Pegadaian (Persero)",
+    year: 2025,
+    services: ["Material Publication"],
+    featured: true,
+    cover: pegadaian2025Cover,
+    resultUrl: "https://storage.googleapis.com/sahabat-pegadaian-asset-prd/media-page/6c74ca4e-430d-4368-9983-3536e8ebc8cf.pdf.pdf",
+    resultLabel: "Sustainability Report 2025 (PDF)",
+    description: "Pegadaian’s 2025 Sustainability Report, titled Inclusive Innovation, Sustainable Impact, highlights the company’s commitment to driving inclusive growth through innovation and responsible business practices. By integrating sustainability into its financial services, Pegadaian continues to expand access to financial solutions, empower communities, and create opportunities that contribute to a more equitable and resilient economy. Through continuous innovation, the company strives to ensure that progress delivers meaningful value not only for today but also for future generations.\n\nApplying the Eco-Digital Harmony design concept, the report blends eco-friendly visual elements with representations of modern financial technology to convey Pegadaian’s sustainability story with real impact. This visual approach reflects the harmony between environmental responsibility and digital transformation, illustrating how innovation can support sustainable financial inclusion. Together, these elements represent Pegadaian’s efforts to build a future where technological advancement, social empowerment, and environmental awareness grow hand in hand.",
+    italicPhrase: "Inclusive Innovation, Sustainable Impact",
+    gallery: [
+      {src:pegadaian2025OpenBook.src,alt:"Pegadaian 2025 sustainability report open to the Growing Together with the Community spread"},
+      {src:pegadaian2025VisualShowcase.src,alt:"Pegadaian 2025 sustainability report spreads arranged diagonally around the awards spread"},
+      {src:pegadaian2025EditorialShowcase.src,alt:"Six Pegadaian 2025 sustainability report spreads arranged in two rows"},
+    ],
+  },
+  {
+    title: "Impack is Impacting Life",
+    client: "PT Impact Pratama Industri",
+    year: 2024,
+    services: ["Material Publication"],
+    featured: true,
+    cover: impack2024Cover,
+    resultUrl: "https://img.impack-pratama.com/IMPACK-Layout_SR-2024-Layout-Design-Fulldraft-2904.pdf",
+    resultLabel: "Sustainability Report 2024 (PDF)",
+    description: "Impact Pratama Industri’s 2024 Sustainability Report, titled Impack is Impacting Life, highlights the company’s commitment to creating meaningful contributions that extend beyond its business operations. Through responsible practices and a strong focus on environmental and social responsibility, the company continues to demonstrate how sustainable business growth can generate positive impacts on communities, the environment, and the lives of future generations.\n\nApplying the concept of Impactful Storytelling, the report combines warm illustrations of social and environmental activities with strong typography to communicate sustainability messages in an emotional yet professional way. This visual approach brings the company’s sustainability journey closer to its audience, illustrating how every initiative and responsible action can contribute to meaningful change. It reflects the belief that true impact is not only measured through business achievements but also through the positive difference made in people's lives.",
+    italicPhrase: "Impack is Impacting Life",
+    gallery: [
+      {src:impack2024OpenBook.src,alt:"Impack 2024 sustainability report open to the Building Right spread"},
+      {src:impack2024VisualShowcase.src,alt:"Five Impack 2024 sustainability report mockups around the Building Good spread"},
+      {src:impack2024EditorialShowcase.src,alt:"Six Impack 2024 sustainability report spreads arranged in two rows"},
+    ],
+  },
+  {
+    title: "Driving Impact, Growing Together",
+    cardTitle: <>Driving Impact,<br/>Growing Together</>,
+    client: "PT Saratoga Investama Sedaya",
+    year: 2025,
+    services: ["Material Publication"],
+    featured: true,
+    cover: saratoga2025Cover,
+    resultUrl: "https://saratoga-investama.com/download-pdf?pdf=aHR0cHM6Ly9zYXJhdG9nYS13ZWJzaXRlLnMzLmFwLXNvdXRoZWFzdC0zLmFtYXpvbmF3cy5jb20vZmlsZV9yZXBvcnQvMTc3NTg1OTY1NV9TdXN0YWluYWJpbGl0eV9SZXBvcnRfMjAyNS5wZGY=",
+    resultLabel: "Sustainability Report 2025 (PDF)",
+    description: "Saratoga Investama Sedaya’s 2025 Sustainability Report, titled Driving Impact, Growing Together, reflects the company’s commitment to creating long-term value through responsible investment and sustainable business practices. As an active investment company, Saratoga continues to support the growth and development of its portfolio companies while fostering opportunities that contribute to economic progress, social well-being, and environmental responsibility.\n\nThrough strategic partnerships, disciplined investment decisions, and a long-term growth perspective, Saratoga believes that meaningful progress is achieved through collective efforts. By encouraging responsible business practices and strengthening collaboration with its stakeholders, the company strives to generate positive and lasting impacts that extend beyond financial performance, building a more resilient and sustainable future together.",
+    italicPhrase: "Driving Impact, Growing Together",
+    gallery: [
+      {src:saratoga2025PdfReader.src,alt:"Saratoga’s Climate Resilience Investment page open in a tablet PDF reader"},
+      {src:saratoga2025TabletShowcase.src,alt:"Six tablets displaying pages from Saratoga’s 2025 Sustainability Report"},
+      {src:saratoga2025EditorialShowcase.src,alt:"Six pages from Saratoga’s report arranged in two rows on a wooden table"},
+    ],
+  },
+  {
+    title: "Mining for Tomorrow: Sustaining Operations with Responsibility",
+    client: "PT Vale Indonesia",
+    year: 2023,
+    services: ["Material Publication"],
+    featured: true,
+    cover: vale2023Cover,
+    resultUrl: "https://vale.com/documents/d/guest/pt-vale-laporan-keberlanjutan-2023-ind",
+    resultLabel: "Sustainability Report 2023 (PDF)",
+    description: "Vale Indonesia’s 2023 Sustainability Report, titled Mining for Tomorrow: Sustaining Operations with Responsibility, highlights the company’s commitment to responsible mining practices and long-term sustainable development. As a key player in Indonesia’s mining industry, Vale Indonesia continues to balance operational excellence with environmental stewardship, social responsibility, and strong corporate governance. Through continuous improvement and responsible resource management, the company strives to ensure that its mining activities contribute positively to Indonesia’s economic growth.\n\nLooking ahead, Vale Indonesia remains focused on creating lasting value by integrating sustainability into every aspect of its operations. From environmental conservation and community development to operational innovation and responsible resource utilization, the company seeks to minimize its environmental footprint while maximizing positive contributions to society. This commitment reflects a broader vision of mining that goes beyond extracting natural resources, embracing responsibility today to build a more sustainable future for generations to come.",
+    italicPhrase: "Mining for Tomorrow: Sustaining Operations with Responsibility",
+    gallery: [
+      {src:vale2023PdfReader.src,alt:"Vale’s mine reclamation and biodiversity conservation page open on a tablet"},
+      {src:vale2023TabletShowcase.src,alt:"Twelve tablets displaying different pages from Vale’s 2023 Sustainability Report"},
+      {src:vale2023EditorialShowcase.src,alt:"Six pages from Vale’s sustainability report arranged on a dark slate surface"},
+    ],
+  },
+  {
+    title: "Performance Dialogue",
+    client: "Ministry of Public Works",
+    year: 2023,
+    services: ["Material Publication"],
+    featured: true,
+    cover: performanceDialogueCover,
+    resultUrl: "/pdfs/dialog%20kinerja_kementerianpu.pdf",
+    resultLabel: "Dialog Kinerja 2023 PDF",
+    description: "The Ministry of Public Works and Housing’s (Kementerian PUPR) 2023 Performance Dialogue highlights the importance of fostering meaningful and continuous communication between leaders and employees. More than just a formal meeting, a Performance Dialogue is designed to encourage active engagement, strengthen working relationships, and empower employees to contribute their full potential to the organization. Through consistent and constructive conversations, leaders and employees can build a shared understanding of expectations, responsibilities, and organizational goals.\n\nThrough this process, leaders are expected to provide constructive feedback on employee achievements, address challenges, and determine the most appropriate development approach for each individual, whether through coaching or mentoring. By creating an environment that supports open communication, continuous learning, and personal growth, the Performance Dialogue aims to help every employee achieve their best performance while contributing to the organization's overall success.",
+    italicPhrase: "Performance Dialogue",
+    gallery: [
+      {src:performanceDialogueOpenBook.src,alt:"Dialog Kinerja 2023 open to the coaching and mentoring workshop chapter"},
+      {src:performanceDialogueShowcase.src,alt:"Five open Dialog Kinerja books arranged on a brown surface"},
+      {src:performanceDialogueEditorial.src,alt:"Six Dialog Kinerja pages arranged in an editorial grid"},
+    ],
+  },
 ];
+const projectOrder = [...projects.keys()].sort((a,b)=>Number(Boolean(projects[b].featured))-Number(Boolean(projects[a].featured)));
 const projectGalleryImages={
  Orbit:[
   {src:"/orbit-album.webp",alt:"Orbit vinyl record and album sleeve mockup"},
@@ -346,6 +670,8 @@ function ThemeToggle() {
   );
 }
 function Artwork({id}){
+ const {cover,title}=projects[id];
+ if(cover) return <div className="art art-photo" aria-hidden="true"><Image src={cover} alt="" unoptimized/></div>;
  let content;
  switch(id){
   case 0:
@@ -383,7 +709,7 @@ function Artwork({id}){
     content=<div className="tideway-card"><div className="tideway-mark"><i/><i/><i/></div><strong>tideway</strong><small>FOLLOW THE COAST.</small></div>;
     break;
   default:
-    content=projects[id].title;
+    content=title;
  }
  return <div className={"art art"+id} aria-hidden="true">{content}</div>;
 }
@@ -399,14 +725,13 @@ function ServiceAccordion({title,description,index,open,onToggle}){
    </span>
   </button>
   <div id={panelId} className="service-panel" aria-hidden={!open}>
-   <div className="service-panel-inner"><p>{description}</p></div>
+   <div className="service-panel-inner"><p className="max-w-[calc(min(100%,48rem)-20px)] lg:max-w-[min(calc(100%-20px),790px)]">{description}</p></div>
   </div>
  </div>;
 }
 export default function PlayonPage({allProjects=false}){
  const [menu,setMenu]=useState(false),[active,setActive]=useState(0);
  const [activeSection,setActiveSection]=useState(allProjects?"#work":"");
- const [selectedCategory,setSelectedCategory]=useState(null);
  const [openService,setOpenService]=useState(null);
  const [slidePosition,setSlidePosition]=useState(0);
  const [showScrollHint,setShowScrollHint]=useState(false);
@@ -417,11 +742,9 @@ export default function PlayonPage({allProjects=false}){
  const lightboxCloseTimer=useRef(null);
  const navRef=useRef(null);
  const clientTicker=useRef(null);
- const workGrid=useRef(null);
- const workTransition=useRef(null);
- const visibleProjects=allProjects?projects:projects.slice(0,6);
+ const visibleProjects=allProjects?projectOrder:projectOrder.slice(0,6);
  const activeProject=projects[active];
- const galleryImages=projectGalleryImages[activeProject.title]??[];
+ const galleryImages=activeProject.gallery??projectGalleryImages[activeProject.title]??[];
  const slideCount=galleryImages.length+1;
  const activeSlide=(slidePosition+slideCount)%slideCount;
  useScrollReveal();
@@ -515,12 +838,6 @@ export default function PlayonPage({allProjects=false}){
    nav.querySelectorAll("a").forEach(link=>observer.observe(link));
    return ()=>observer.disconnect();
  },[activeSection,menu]);
- useEffect(()=>()=>{
-   const transition=workTransition.current;
-   workTransition.current=null;
-   transition?.skipTransition();
-   if(transition) delete document.documentElement.dataset.workFilterTransition;
- },[]);
  useEffect(()=>()=>{
    window.clearTimeout(lightboxCloseTimer.current);
    window.cancelAnimationFrame(detailScrollFrame.current);
@@ -618,38 +935,6 @@ export default function PlayonPage({allProjects=false}){
      if(modal.open) modal.close();
    },LIGHTBOX_DURATION);
  };
- const selectCategory=(category)=>{
-   if(category===selectedCategory && !workTransition.current) return;
-   if(!document.startViewTransition || window.matchMedia("(prefers-reduced-motion: reduce)").matches){
-     setSelectedCategory(category);
-     return;
-   }
-
-   workTransition.current?.skipTransition();
-   const root=document.documentElement;
-   root.dataset.workFilterTransition="true";
-
-   const transition=document.startViewTransition(()=>{
-     if(workTransition.current!==transition) return;
-     flushSync(()=>setSelectedCategory(category));
-
-     for(const project of workGrid.current.querySelectorAll(".work-project:not([hidden])")){
-       const bounds=project.getBoundingClientRect();
-       if(bounds.bottom>0 && bounds.top<window.innerHeight){
-         project.dataset.revealState="complete";
-       }
-     }
-   });
-
-   workTransition.current=transition;
-   transition.ready.catch(()=>{});
-   const clearTransition=()=>{
-     if(workTransition.current!==transition) return;
-     workTransition.current=null;
-     delete root.dataset.workFilterTransition;
-   };
-   transition.finished.then(clearTransition,clearTransition);
- };
  const scrollToSection=event=>{
    if(event.button!==0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
    if(event.currentTarget.pathname!==window.location.pathname) return;
@@ -686,6 +971,7 @@ export default function PlayonPage({allProjects=false}){
    {[0, 800, 1600].map(offset=><span key={offset} style={{animationDelay:`-${offset}ms`}}><ArrowUp size={19} strokeWidth={2.5}/></span>)}
   </span>
  </a>;
+ const allProjectsLink=<Link className="btn" href="/projects">See all projects <LayoutGrid size={19} strokeWidth={1.9} aria-hidden="true"/></Link>;
  return <>
  <header onClick={e=>{if(e.target.closest("a"))setMenu(false)}}>
   <Logo href={allProjects?"/#home":"#home"} onClick={scrollToSection}/>
@@ -731,28 +1017,26 @@ export default function PlayonPage({allProjects=false}){
     <Link className="projects-back" href="/#work" data-reveal="0"><House size={19} strokeWidth={1.9} aria-hidden="true"/><span>Back</span></Link>
     <h1 data-reveal="1">What we've done</h1>
    </>: <>
-    <div className="label" data-reveal="0"><span className="section-number">02</span> / Selected work</div><h2 data-reveal="1">Explore our work</h2>
+    <div className="label" data-reveal="0"><span className="section-number">02</span> / Selected work</div>
+    <div className="work-heading" data-reveal="1">
+     <h2>Explore our work</h2>
+     <div className="work-more">{allProjectsLink}</div>
+    </div>
    </>}
-   <div className="work-filters" role="group" aria-label="Filter work by service" data-reveal="2">
-    {[null,...services.map(([title])=>title)].map(category=><button
-      key={category ?? "all"}
-      type="button"
-      aria-pressed={selectedCategory===category}
-      onClick={()=>selectCategory(category)}
-    >{category ?? (allProjects ? "All work" : "Selected")}</button>)}
-   </div>
-   <div ref={workGrid} className={`grid md:grid-cols-2 gap-4 work-gallery-grid${!allProjects && selectedCategory===null?" work-gallery-selected":""}`}>{visibleProjects.map(({title,services,description},i)=>
-    <button key={title} className="work-project text-left" style={{"--project-transition-name":`work-project-${i}`}} aria-label={`${title} ${services.join(" · ")}`} hidden={selectedCategory!==null && !services.includes(selectedCategory)} data-reveal={i % 2 === 0 ? "2" : "3"} onClick={()=>openProject(i)}>
+   <div className={`grid md:grid-cols-2 gap-4 work-gallery-grid${!allProjects?" work-gallery-selected":""}`}>{visibleProjects.map((i,position)=>{
+    const {title,cardTitle,services,description}=projects[i];
+    return <button key={title} className="work-project text-left" aria-label={`${title} ${services.join(" · ")}`} data-reveal={position % 2 === 0 ? "2" : "3"} onClick={()=>openProject(i)}>
      <Artwork id={i}/>
      <div className="project-card-overlay">
       <span className="project-card-icon"><Plus size={24} strokeWidth={1.9} aria-hidden="true"/></span>
       <div className="project-card-content">
-       <span className="project-card-title">{title}</span>
+       <span className="project-card-title">{cardTitle??title}</span>
        <div className="project-card-description" aria-hidden="true"><div><p>{description}</p></div></div>
       </div>
      </div>
-    </button>)}</div>
-   {!allProjects && <div className="work-more" data-reveal="2"><Link className="btn" href="/projects">See all projects <LayoutGrid size={19} strokeWidth={1.9} aria-hidden="true"/></Link></div>}
+    </button>;
+   })}</div>
+   {!allProjects && <div className="work-more work-more-mobile" data-reveal="2">{allProjectsLink}</div>}
   </section>
   {!allProjects && <>
   <section id="services" className="blockSection bg-secondary" tabIndex={-1}>
@@ -825,9 +1109,14 @@ export default function PlayonPage({allProjects=false}){
    <button type="button" className="lightbox-scroll-hint" data-visible={showScrollHint} aria-hidden={!showScrollHint} tabIndex={showScrollHint?0:-1} onClick={scrollToProjectDetails}>Detail <ChevronDown size={16} strokeWidth={2} aria-hidden="true"/></button>
   </div>
   <div className="lightbox-details" ref={projectDetails} tabIndex={-1}>
-   <h3 className="lightbox-title">{activeProject.title}</h3>
+   <h3 className="lightbox-title">{activeProject.lightboxTitle??activeProject.title}</h3>
    <div className="lightbox-summary">
-    {activeProject.description.split("\n\n").map(paragraph=><p key={paragraph}>{paragraph}</p>)}
+    {activeProject.description.split("\n\n").map(paragraph=>{
+     const phrase=activeProject.italicPhrase;
+     const start=phrase?paragraph.indexOf(phrase):-1;
+     if(start===-1) return <p key={paragraph}>{paragraph}</p>;
+     return <p key={paragraph}>{paragraph.slice(0,start)}<em>{phrase}</em>{paragraph.slice(start+phrase.length)}</p>;
+    })}
    </div>
    <dl className="lightbox-metadata">
     <div><dt>Client</dt><dd>{activeProject.client || "—"}</dd></div>
