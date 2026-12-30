@@ -4,7 +4,9 @@ import {flushSync} from "react-dom";
 import Image from "next/image";
 import Link from "next/link";
 import HeroParticles from "./hero-particles";
-import {ArrowUp,Asterisk,ChevronDown,ChevronLeft,ChevronRight,House,LayoutGrid,Mail,MapPin,Menu,MessageCircle,Minus,Moon,Palette,Plus,Sun,Telescope,Unplug,X} from "lucide-react";
+import ThemeToggle from "./theme-toggle";
+import {useActiveSection,useNavIndicator} from "./section-navigation";
+import {ArrowUp,Asterisk,ChevronDown,ChevronLeft,ChevronRight,Cog,House,LayoutGrid,Mail,MapPin,Menu,MessageCircle,Minus,Palette,Plus,Telescope,Unplug,X} from "lucide-react";
 import nineCommLogo from "../client_logo/9COMM.svg";
 import bniLogo from "../client_logo/BNI.svg";
 import gojekLogo from "../client_logo/GOJEK.svg";
@@ -744,70 +746,6 @@ function Logo({href,onClick,interactive=false}) {
     </svg>}
   </a>;
 }
-function ThemeToggle() {
-  const activeTransition = useRef(null);
-
-  const toggleTheme = (event) => {
-    if (activeTransition.current) return;
-
-    const root = document.documentElement;
-    const next = root.dataset.theme === "dark" ? "light" : "dark";
-    const applyTheme = () => {
-      root.dataset.theme = next;
-      try { localStorage.setItem("playon-theme", next); } catch {}
-    };
-
-    if (!document.startViewTransition || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      applyTheme();
-      return;
-    }
-
-    const bounds = event.currentTarget.getBoundingClientRect();
-    const x = bounds.left + bounds.width / 2;
-    const y = bounds.top + bounds.height / 2;
-    const radius = Math.hypot(
-      Math.max(x, window.innerWidth - x),
-      Math.max(y, window.innerHeight - y)
-    );
-    const transition = document.startViewTransition(applyTheme);
-    activeTransition.current = transition;
-
-    transition.ready.then(() => {
-      root.animate(
-        {
-          clipPath: [
-            `circle(0px at ${x}px ${y}px)`,
-            `circle(${radius}px at ${x}px ${y}px)`,
-          ],
-        },
-        {
-          duration: 800,
-          easing: "cubic-bezier(.4,0,.2,1)",
-          fill: "both",
-          pseudoElement: "::view-transition-new(root)",
-        }
-      );
-    }).catch(() => transition.skipTransition());
-
-    const clearTransition = () => {
-      activeTransition.current = null;
-    };
-    transition.finished.then(clearTransition, clearTransition);
-  };
-
-  return (
-    <button className="theme-toggle" type="button" onClick={toggleTheme} title="Switch color mode">
-      <span className="theme-toggle-dark">
-        <Moon size={18} strokeWidth={1.9} aria-hidden="true"/>
-        <span className="sr-only">Switch to dark mode</span>
-      </span>
-      <span className="theme-toggle-light">
-        <Sun size={18} strokeWidth={1.9} aria-hidden="true"/>
-        <span className="sr-only">Switch to light mode</span>
-      </span>
-    </button>
-  );
-}
 function Artwork({cover}){
  return <div className="art art-photo" aria-hidden="true"><Image src={cover} alt="" unoptimized/></div>;
 }
@@ -829,7 +767,7 @@ function ServiceAccordion({title,description,index,open,onToggle}){
 }
 export default function PlayonPage({allProjects=false}){
  const [menu,setMenu]=useState(false),[active,setActive]=useState(0);
- const [activeSection,setActiveSection]=useState(allProjects?"#work":"");
+ const activeSection=useActiveSection("main > section[id], footer[id]",allProjects?"#work":"",!allProjects);
  const [openService,setOpenService]=useState(null);
  const [slidePosition,setSlidePosition]=useState(0);
  const [showScrollHint,setShowScrollHint]=useState(false);
@@ -838,7 +776,7 @@ export default function PlayonPage({allProjects=false}){
  const detailScrollFrame=useRef(0);
  const sectionScrollFrame=useRef(0);
  const lightboxCloseTimer=useRef(null);
- const navRef=useRef(null);
+ const navRef=useNavIndicator(activeSection,menu);
  const clientTicker=useRef(null);
  const visibleProjects=allProjects?allProjectsOrder:allProjectsOrder.slice(0,6);
  const activeProject=projects[active];
@@ -871,71 +809,6 @@ export default function PlayonPage({allProjects=false}){
    window.addEventListener("keydown",close);
    return ()=>window.removeEventListener("keydown",close);
  },[]);
- useEffect(()=>{
-   if(allProjects) return;
-   const sections=[...document.querySelectorAll("main > section[id], footer[id]")];
-   const header=document.querySelector("header");
-   let frame=0;
-
-   const syncSection=()=>{
-     frame=0;
-     const activationLine=Math.max(header.offsetHeight+12,window.innerHeight*.3);
-     let current=sections[0];
-
-     for(const section of sections){
-       if(section.getBoundingClientRect().top>activationLine) break;
-       current=section;
-     }
-
-     const maxScroll=document.documentElement.scrollHeight-window.innerHeight;
-     if(maxScroll>0 && window.scrollY>=maxScroll-2){
-       current=sections[sections.length-1];
-     }
-
-     setActiveSection("#"+current.id);
-   };
-
-   const scheduleSync=()=>{
-     if(!frame) frame=window.requestAnimationFrame(syncSection);
-   };
-
-   const observer=new ResizeObserver(scheduleSync);
-   sections.forEach(section=>observer.observe(section));
-   syncSection();
-   window.addEventListener("scroll",scheduleSync,{passive:true});
-   window.addEventListener("resize",scheduleSync);
-   window.addEventListener("hashchange",scheduleSync);
-
-   return ()=>{
-     observer.disconnect();
-     window.cancelAnimationFrame(frame);
-     window.removeEventListener("scroll",scheduleSync);
-     window.removeEventListener("resize",scheduleSync);
-     window.removeEventListener("hashchange",scheduleSync);
-   };
- },[allProjects]);
- useLayoutEffect(()=>{
-   const nav=navRef.current;
-   const updateIndicator=()=>{
-     const link=nav.querySelector('[aria-current="location"]');
-     if(!link || !nav.getClientRects().length){
-       nav.dataset.indicatorVisible="false";
-       return;
-     }
-
-     const navRect=nav.getBoundingClientRect();
-     const linkRect=link.getBoundingClientRect();
-     nav.style.setProperty("--indicator-x",`${linkRect.left-navRect.left+linkRect.width/2}px`);
-     nav.style.setProperty("--indicator-y",`${linkRect.top-navRect.top-6}px`);
-     nav.dataset.indicatorVisible="true";
-   };
-
-   updateIndicator();
-   const observer=new ResizeObserver(updateIndicator);
-   observer.observe(nav);
-   nav.querySelectorAll("a").forEach(link=>observer.observe(link));
-   return ()=>observer.disconnect();
- },[activeSection,menu]);
  useEffect(()=>()=>{
    window.clearTimeout(lightboxCloseTimer.current);
    window.cancelAnimationFrame(detailScrollFrame.current);
@@ -1069,7 +942,9 @@ export default function PlayonPage({allProjects=false}){
    {[0, 800, 1600].map(offset=><span key={offset} style={{animationDelay:`-${offset}ms`}}><ArrowUp size={19} strokeWidth={2.5}/></span>)}
   </span>
  </a>;
- const allProjectsLink=<Link className="btn" href="/projects">See all projects <LayoutGrid size={19} strokeWidth={1.9} aria-hidden="true"/></Link>;
+ const workLink=allProjects
+  ? <Link className="btn" href="/#work">Back <House size={19} strokeWidth={1.9} aria-hidden="true"/></Link>
+  : <Link className="btn" href="/projects">See all projects <LayoutGrid size={19} strokeWidth={1.9} aria-hidden="true"/></Link>;
  return <>
  <header onClick={e=>{if(e.target.closest("a"))setMenu(false)}}>
   <Logo href={allProjects?"/#home":"#home"} onClick={scrollToSection}/>
@@ -1111,16 +986,11 @@ export default function PlayonPage({allProjects=false}){
   </section>
   </>}
   <section id="work" className="blockSection" tabIndex={-1}>
-   {allProjects? <>
-    <Link className="projects-back" href="/#work" data-reveal="0"><House size={19} strokeWidth={1.9} aria-hidden="true"/><span>Back</span></Link>
-    <h1 data-reveal="1">What we've done</h1>
-   </>: <>
-    <div className="label" data-reveal="0"><span className="section-number">02</span> / Selected work</div>
-    <div className="work-heading" data-reveal="1">
-     <h2>Explore our work</h2>
-     <div className="work-more">{allProjectsLink}</div>
-    </div>
-   </>}
+   {!allProjects && <div className="label" data-reveal="0"><span className="section-number">02</span> / Selected work</div>}
+   <div className="work-heading" data-reveal="1">
+    {allProjects?<h1>What we've done</h1>:<h2>Explore our work</h2>}
+    <div className="work-more">{workLink}</div>
+   </div>
    <div className="grid md:grid-cols-2 gap-4 work-gallery-grid">{visibleProjects.map((i,position)=>{
     const {title,cardTitlePhrases,cover,services,description}=projects[i];
     return <button key={title} className="work-project text-left" aria-label={`${title} ${services.join(" · ")}`} data-reveal={position % 2 === 0 ? "2" : "3"} onClick={()=>openProject(i)}>
@@ -1134,7 +1004,7 @@ export default function PlayonPage({allProjects=false}){
      </div>
     </button>;
    })}</div>
-   {!allProjects && <div className="work-more work-more-mobile" data-reveal="2">{allProjectsLink}</div>}
+   <div className="work-more work-more-mobile" data-reveal="2">{workLink}</div>
   </section>
   {!allProjects && <>
   <section id="services" className="blockSection bg-secondary" tabIndex={-1}>
@@ -1169,6 +1039,7 @@ export default function PlayonPage({allProjects=false}){
    <li><a href="https://www.google.com/maps/search/?api=1&query=Jakarta%2C%20Indonesia"><MapPin size={20} aria-hidden="true"/>Jakarta, Indonesia</a></li>
    <li><a href="https://wa.me/6281807578063"><MessageCircle size={20} aria-hidden="true"/>+62 81807578063</a></li>
    <li><a href="mailto:playon.studio@gmail.com"><Mail size={20} aria-hidden="true"/>playon.studio@gmail.com</a></li>
+   <li><Link href="/brand-kit"><Cog size={20} aria-hidden="true"/>Brand Kit</Link></li>
   </ul>
   {backToTop}
   </div>
