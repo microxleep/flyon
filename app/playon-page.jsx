@@ -4,7 +4,7 @@ import {flushSync} from "react-dom";
 import Image from "next/image";
 import Link from "next/link";
 import HeroParticles from "./hero-particles";
-import {ArrowUp,ArrowUpRight,Asterisk,ChevronDown,ChevronLeft,ChevronRight,House,LayoutGrid,Mail,MapPin,Menu,MessageCircle,Minus,Moon,Palette,Plus,Sun,Telescope,Unplug,X} from "lucide-react";
+import {ArrowUp,Asterisk,ChevronDown,ChevronLeft,ChevronRight,House,LayoutGrid,Mail,MapPin,Menu,MessageCircle,Minus,Moon,Palette,Plus,Sun,Telescope,Unplug,X} from "lucide-react";
 import nineCommLogo from "../client_logo/9COMM.svg";
 import bniLogo from "../client_logo/BNI.svg";
 import gojekLogo from "../client_logo/GOJEK.svg";
@@ -82,6 +82,46 @@ import performanceDialogueCover from "../client_design/kementerian-pu/dialog-kin
 import performanceDialogueOpenBook from "../client_design/kementerian-pu/dialog-kinerja-2023/02-open-book-mockup.webp";
 import performanceDialogueShowcase from "../client_design/kementerian-pu/dialog-kinerja-2023/03-visual-showcase.webp";
 import performanceDialogueEditorial from "../client_design/kementerian-pu/dialog-kinerja-2023/04-editorial-showcase.webp";
+import toeanCover from "../client_design/toean/Toean-Showcase-Blue.webp";
+import toeanCampaign from "../client_design/toean/Toean-Picture20-HD-3x2.webp";
+import toeanServices from "../client_design/toean/Toean-Picture21-HD-3x2.webp";
+import toeanAbout from "../client_design/toean/Toean-Picture22-HD-3x2.webp";
+import toeanAudience from "../client_design/toean/Toean-Picture23-HD-3x2.webp";
+import restoreCover from "../client_design/restore/download.webp";
+import restoreLogoConcept from "../client_design/restore/restore-halaman-6.webp";
+import restoreTypography from "../client_design/restore/restore-halaman-7.webp";
+import restoreLogo from "../client_design/restore/restore-halaman-8.webp";
+import restoreClearSpace from "../client_design/restore/restore-halaman-9.webp";
+import restorePalette from "../client_design/restore/restore-halaman-10.webp";
+import matayaCover from "../client_design/mataya/download.webp";
+import matayaOverview from "../client_design/mataya/Picture1.webp";
+import matayaCommunications from "../client_design/mataya/Picture2.webp";
+import matayaCampaigns from "../client_design/mataya/Picture3.webp";
+import matayaClients from "../client_design/mataya/Picture4.webp";
+import nineCommCover from "../client_design/9comm/9Comm-Showcase.webp";
+import nineCommVision from "../client_design/9comm/9Comm-Picture14-3x2.webp";
+import nineCommOverview from "../client_design/9comm/9Comm-Picture15-3x2.webp";
+import nineCommServices from "../client_design/9comm/9Comm-Picture16-3x2.webp";
+import nineCommContact from "../client_design/9comm/9Comm-Picture17-3x2.webp";
+import qcommCover from "../client_design/qcomm/QComm-Selected-Work.webp";
+import qcommMeetingRoom from "../client_design/qcomm/Picture5.webp";
+import qcommExterior from "../client_design/qcomm/Picture6.webp";
+import qcommPalette from "../client_design/qcomm/Picture7.webp";
+import qcommLogoColors from "../client_design/qcomm/Picture8.webp";
+import kkiCover from "../client_design/kki/KKI-Consulting-Selected-Work-Grid-HD.webp";
+import kkiSizing from "../client_design/kki/Picture9-Artwork-Tajam.webp";
+import kkiLogoColors from "../client_design/kki/Picture10-Artwork-Tajam.webp";
+import kkiBackgrounds from "../client_design/kki/Picture11-Artwork-Tajam.webp";
+import kkiPositioning from "../client_design/kki/Picture12-Artwork-Tajam.webp";
+import kkiPalette from "../client_design/kki/Picture13-Artwork-Tajam.webp";
+import inluCover from "../client_design/inlu/INLU-2022-Selected-Work-Original-Grid.webp";
+import inluClosingCeremony from "../client_design/inlu/Picture1.webp";
+import inluCertificate from "../client_design/inlu/Picture2.webp";
+import inluDigitalPoster from "../client_design/inlu/Picture3.webp";
+import inluVenueBanner from "../client_design/inlu/Picture4.webp";
+import goVenturesCover from "../client_design/goventures/GoVentures-Showcase.webp";
+import goVenturesLogoConcept from "../client_design/goventures/GoVentures-Picture18-3x2.webp";
+import goVenturesBusinessCard from "../client_design/goventures/GoVentures-Picture19-3x2.webp";
 
 const clientLogos = [
   ["9COMM", nineCommLogo, 1.15],
@@ -272,6 +312,137 @@ const services = [
 ];
 const projects = [
   {
+    title: "9Comm - Migunani Tumraping Liyan",
+    allProjectsPosition: 4,
+    client: "PT Sembilan Komunikasi Utama",
+    year: 2014,
+    services: ["Visual Identity"],
+    featured: true,
+    cover: nineCommCover,
+    description: "PT Sembilan Komunikasi Utama (9 Comm) is Indonesia’s leading communications advisory firm committed to specializing in integrated communications solutions.\n\nAs a dynamic Public Relations company, we are supported by a dedicated team of professionals passionate about their work to help organizations to succeed by delivering strategic communications approach with measurable results through our one-stop communications solutions and services.\n\nEstablished in 2011, we are committed to provide outstanding communications support for both large and small companies from various industry backgrounds in Indonesia.\n\nWe adopt our clients’ goals and philosophies, utilize more than a decade of experience into the sphere of public and media as well as government relations and applies globally created strategies that are executed locally.",
+    gallery: [
+      {src:nineCommVision.src,alt:"9COMM vision and mission spread with orange patterns and four elemental icons"},
+      {src:nineCommOverview.src,alt:"9COMM company overview and core values spread with a typographic illustration"},
+      {src:nineCommServices.src,alt:"9COMM strategic communications and public affairs spread with patterned numerals"},
+      {src:nineCommContact.src,alt:"9COMM media advocacy and stakeholders’ insight spread with a team photo"},
+    ],
+  },
+  {
+    title: "QComm - We Connect Your Story",
+    client: "PT QIS Indonesia Sejahtera",
+    year: 2019,
+    services: ["Visual Identity"],
+    featured: true,
+    cover: qcommCover,
+    resultUrl: "https://qcomm.id/",
+    resultLabel: "QComm Indonesia",
+    description: "In the heart of Jakarta, we've curated a dream team, masters of PR, public affairs, communications, and journalism. With over a decade of experience, we're the architects of effective communication strategy, advocacy, and top-tier B2B Digital Content.\n\nWe're not just a team, we're your strategic communication partners. QComm, backed by hand-picked talent, unites clients, employees, and the community to cultivate a thriving ecosystem.",
+    gallery: [
+      {src:qcommMeetingRoom.src,alt:"QCOMM gradient logo and tagline on a meeting-room wall"},
+      {src:qcommExterior.src,alt:"Evening rendering of a building with illuminated QCOMM signage"},
+      {src:qcommPalette.src,alt:"QCOMM primary and secondary color swatches beside a lavender chair"},
+      {src:qcommLogoColors.src,alt:"QCOMM guidelines for using the white, full-color, and black logos on different backgrounds"},
+    ],
+  },
+  {
+    title: "GoVentures",
+    client: "PT Aplikasi Karya Anak Bangsa",
+    year: 2019,
+    services: ["Visual Identity"],
+    featured: true,
+    cover: goVenturesCover,
+    description: "Goventures is a venture capital firm established by Gojek to fund, support, and accelerate the growth of promising startups across Southeast Asia and beyond. As part of Gojek's broader ecosystem, Goventures focuses on identifying innovative businesses with strong growth potential, providing strategic investment, and empowering entrepreneurs to develop sustainable solutions. Through its commitment to innovation and entrepreneurship, Goventures aims to contribute to the development of the regional startup ecosystem while creating long-term value for businesses and communities.\n\nGoventures represents a forward-thinking investment approach that combines technological innovation, business expertise, and entrepreneurial ambition. Its brand identity reflects a modern, progressive, and professional character, communicating trust, credibility, and a strong vision for the future. The overall brand positioning emphasizes growth, collaboration, and innovation, reflecting its role as a strategic partner in helping emerging businesses transform their ideas into impactful and scalable ventures.",
+    boldPhrase: "Goventures",
+    gallery: [
+      {src:goVenturesLogoConcept.src,alt:"GoVentures logo concept showing how the letter V, paper plane, and sheet of paper form the mark"},
+      {src:goVenturesBusinessCard.src,alt:"Embossed GoVentures business card with a blue paper plane in the wordmark"},
+    ],
+  },
+  {
+    title: "INLU 2022 - Indonesia Netherlands Legal Update",
+    allProjectsPosition: 6,
+    client: "Dutch Embassy Indonesia",
+    year: 2022,
+    services: ["Visual Identity"],
+    featured: true,
+    cover: inluCover,
+    description: "INLU 2022 (Indonesia-Netherlands Legal Update) is a bilateral legal cooperation forum held from 19–29 September 2022 in Jakarta, organized by the Embassy of the Kingdom of the Netherlands in Jakarta. Under the theme “Digitalization, Innovation, and Sustaining Legal Relationships,” the event brought together legal professionals, institutions, and stakeholders from Indonesia and the Netherlands to strengthen bilateral legal networks, encourage knowledge exchange, and explore opportunities for collaboration in addressing evolving legal challenges in the digital era.\n\nThe INLU 2022 visual identity adopts a modern, elegant, and professional design approach that reflects the strong relationship between Indonesia and the Netherlands. Inspired by the two countries' national colors, the identity combines bold red and blue with a clean off-white background to create a distinctive and balanced visual appearance. Its geometric logo, featuring symmetrical abstract shapes, represents unity, collaboration, and the connection between two nations. Consistent graphic elements, minimalist typography, and carefully structured layouts are applied across various event materials, including banners, certificates, and merchandise, establishing a cohesive and recognizable brand identity.",
+    boldPhrase: "INLU 2022 (Indonesia-Netherlands Legal Update)",
+    italicPhrase: "“Digitalization, Innovation, and Sustaining Legal Relationships,”",
+    gallery: [
+      {src:inluClosingCeremony.src,alt:"INLU 2022 closing ceremony program displayed on a building exterior"},
+      {src:inluCertificate.src,alt:"Framed INLU 2022 certificate of appreciation with red and blue geometric borders"},
+      {src:inluDigitalPoster.src,alt:"INLU 2022 event poster displayed on a tablet"},
+      {src:inluVenueBanner.src,alt:"INLU 2022 event banner hanging from a truss inside a venue"},
+    ],
+  },
+  {
+    title: "KKI Consulting",
+    client: "PT Konten Kreatif Indonesia",
+    year: 2020,
+    services: ["Visual Identity"],
+    featured: true,
+    cover: kkiCover,
+    description: "KKI Consulting (Konten Kreatif Indonesia) is a creative content consultancy established in 2018, specializing in providing innovative creative ideas and content solutions with a distinct Indonesian identity. Through a combination of photography, data, press releases, and video production, KKI Consulting aims to deliver meaningful, informative, and engaging content that helps brands and organizations communicate their messages effectively while highlighting Indonesia's identity, creativity, and potential.\n\nThe KKI Consulting visual identity embraces a modern, vibrant, and professional design approach, reflecting the brand's balanced and creative concept. Its distinctive logo combines dynamic abstract shapes with a bold and colorful palette of blue, red, orange, and yellow, complemented by black and grey as secondary colors. The overall visual direction emphasizes simplicity, clarity, and strong brand recognition, creating a contemporary identity that communicates creativity, versatility, and professionalism across various digital and print applications.",
+    boldPhrase: "KKI Consulting (Konten Kreatif Indonesia)",
+    gallery: [
+      {src:kkiSizing.src,alt:"KKI Consulting logo sizing guidelines with preferred, reduced, and minimum sizes"},
+      {src:kkiLogoColors.src,alt:"KKI Consulting logo in full color, white, and black"},
+      {src:kkiBackgrounds.src,alt:"KKI Consulting logo on solid, gradient, and photographic backgrounds"},
+      {src:kkiPositioning.src,alt:"KKI Consulting logo positioning and clear-space diagram"},
+      {src:kkiPalette.src,alt:"KKI Consulting primary and secondary colors with examples of correct and incorrect use"},
+    ],
+  },
+  {
+    title: "Mataya - We Craft Communications that Matter",
+    client: "PT Mataya Darma Mitra",
+    year: 2019,
+    services: ["Visual Identity"],
+    featured: true,
+    cover: matayaCover,
+    description: "Mataya is a communications agency based in Jakarta, Indonesia. Established in 2019, we have been working with clients in crafting and executing communications ideas to build, maintain, and advance mutually beneficial relationship with the general public and clear-cut audiences.\n\nWhile specializing in media engagement activities, we also offer strategic guidance, consultation, creativity and action to get the brand exposure our clients require to dominate their designated market.",
+    gallery: [
+      {src:matayaOverview.src,alt:"Mataya Communications introduction beside a sepia photograph of people among bamboo poles"},
+      {src:matayaCommunications.src,alt:"Corporate and brand communications spread with gold spheres and illustrated lettering"},
+      {src:matayaCampaigns.src,alt:"Mataya crisis communications and campaign management spread with rows of matches"},
+      {src:matayaClients.src,alt:"Mataya company profile spread featuring the agency’s approach and client logos"},
+    ],
+  },
+  {
+    title: "Restore - Restore Better Together",
+    allProjectsPosition: 2,
+    client: "UNDP Indonesia",
+    year: 2020,
+    services: ["Visual Identity"],
+    featured: true,
+    cover: restoreCover,
+    resultUrl: "https://www.undp.org/indonesia/projects/response-toward-covid-19-resilience-restore-project",
+    resultLabel: "UNDP Indonesia",
+    description: "To emphasize the goal are not for only some people, but for the better of everything in this world including healths, economics, and lifes, and also to persuade people to join and support this project, to feel included and not feeling alone for fighting the global pandemic of COVID-19.\n\nBeing implemented since April 2020, the project contributes to the achievement of Outcome 3 of UNSDCF/CPD 2021 – 2025 where institutions, communities and people actively apply and implement low carbon development, sustainable natural resources management, and disaster resilience approaches that are all gender-sensitive. The project also attributed to CPD Output 3.4 and UNDP Strategic Plan Output 3.3.1.",
+    gallery: [
+      {src:restoreLogoConcept.src,alt:"Restore logo concept and construction of the circular mark"},
+      {src:restoreTypography.src,alt:"Restore typography guidelines with Montserrat font samples"},
+      {src:restoreLogo.src,alt:"Restore logo guidelines with stacked and horizontal wordmarks"},
+      {src:restoreClearSpace.src,alt:"Restore logo sizing and clear-space diagrams"},
+      {src:restorePalette.src,alt:"Restore brand color swatches and logos on light and dark backgrounds"},
+    ],
+  },
+  {
+    title: "Toean - Sampai, Tercapai",
+    client: "PT Toekang Antar Digital",
+    year: 2024,
+    services: ["Visual Identity"],
+    featured: true,
+    cover: toeanCover,
+    description: "Established in 2024, TOEAN is a transportation technology company dedicated to providing reliable, efficient, and accessible delivery solutions for both individuals and businesses. Operating under PT Toekang Antar Digital (TAD), TOEAN offers flexible door-to-door delivery services for packages, goods, and products, combining convenience, speed, and security to meet the diverse needs of its customers. With a vision to become a trusted delivery partner, the company strives to make every delivery experience seamless, dependable, and sustainable.\n\nDriven by a commitment to customer satisfaction, TOEAN continuously develops its services through flexible delivery options, professional support, and a dedicated team of experienced personnel. By prioritizing efficiency, reliability, and service quality, TOEAN ensures that every shipment reaches its destination safely, on time, and without hassle. Through continuous growth and innovation, the company aims to build lasting trust and become a meaningful part of Indonesia’s evolving delivery and logistics landscape.",
+    gallery: [
+      {src:toeanCampaign.src,alt:"TOEAN campaign artwork with a woman making a heart gesture and the Sampai, Tercapai tagline"},
+      {src:toeanAbout.src,alt:"TOEAN company introduction with a child holding up a wooden airplane"},
+      {src:toeanServices.src,alt:"TOEAN delivery services overview beside a portrait"},
+      {src:toeanAudience.src,alt:"TOEAN target market overview with a branded package changing hands"},
+    ],
+  },
+  {
     title: "Stepping Forward with Integrity and Excellence",
     lightboxTitlePhrases: ["Stepping Forward with", "Integrity and Excellence"],
     client: "PT Inka Indonesia",
@@ -398,6 +569,7 @@ const projects = [
   },
   {
     title: "Value Creation for Greater Impacts",
+    allProjectsPosition: 1,
     cardTitlePhrases: ["Value Creation", "for Greater Impacts"],
     client: "PT Bank Negara Indonesia",
     year: 2025,
@@ -467,6 +639,7 @@ const projects = [
   },
   {
     title: "Impack is Impacting Life",
+    allProjectsPosition: 3,
     client: "PT Impact Pratama Industri",
     year: 2024,
     services: ["Material Publication"],
@@ -484,6 +657,7 @@ const projects = [
   },
   {
     title: "Driving Impact, Growing Together",
+    allProjectsPosition: 5,
     cardTitlePhrases: ["Driving Impact,", "Growing Together"],
     client: "PT Saratoga Investama Sedaya",
     year: 2025,
@@ -536,6 +710,13 @@ const projects = [
   },
 ];
 const projectOrder = [...projects.keys()].sort((a,b)=>Number(Boolean(projects[b].featured))-Number(Boolean(projects[a].featured)));
+const allProjectsOrder = projectOrder.filter(index=>projects[index].allProjectsPosition===undefined)
+  .sort((a,b)=>(projects[b].year??0)-(projects[a].year??0));
+const positionedProjects = projectOrder.filter(index=>projects[index].allProjectsPosition!==undefined)
+  .sort((a,b)=>projects[a].allProjectsPosition-projects[b].allProjectsPosition);
+for(const index of positionedProjects){
+  allProjectsOrder.splice(projects[index].allProjectsPosition-1,0,index);
+}
 function ProjectTitle({title, phrases}) {
   if (!phrases) return title;
 
@@ -659,7 +840,7 @@ export default function PlayonPage({allProjects=false}){
  const lightboxCloseTimer=useRef(null);
  const navRef=useRef(null);
  const clientTicker=useRef(null);
- const visibleProjects=allProjects?projectOrder:projectOrder.slice(0,6);
+ const visibleProjects=allProjects?allProjectsOrder:allProjectsOrder.slice(0,6);
  const activeProject=projects[active];
  const galleryImages=activeProject.gallery??[];
  const slideCount=galleryImages.length+1;
@@ -923,7 +1104,7 @@ export default function PlayonPage({allProjects=false}){
     {[0,1].map(i=><div key={i} aria-hidden={i===1?true:undefined}>
      {clientLogos.map(([name,logo,scale])=>{
       const ratio=logo.width/logo.height;
-      return <span key={name} style={{"--client-logo-scale":scale,"--client-logo-ratio":ratio,"--client-logo-mobile-scale":Math.sqrt(ratio*scale)}}><Image src={logo} alt={i===0?name:""} unoptimized/></span>;
+      return <span key={name} style={{"--client-logo-scale":scale,"--client-logo-ratio":ratio,"--client-logo-mobile-scale":Math.sqrt(ratio*scale)}}><Image src={logo} alt={i===0?name:""} className={logo===matayaLogo?"client-logo-mataya":undefined} unoptimized/></span>;
      })}
     </div>)}
    </div>
@@ -940,7 +1121,7 @@ export default function PlayonPage({allProjects=false}){
      <div className="work-more">{allProjectsLink}</div>
     </div>
    </>}
-   <div className={`grid md:grid-cols-2 gap-4 work-gallery-grid${!allProjects?" work-gallery-selected":""}`}>{visibleProjects.map((i,position)=>{
+   <div className="grid md:grid-cols-2 gap-4 work-gallery-grid">{visibleProjects.map((i,position)=>{
     const {title,cardTitlePhrases,cover,services,description}=projects[i];
     return <button key={title} className="work-project text-left" aria-label={`${title} ${services.join(" · ")}`} data-reveal={position % 2 === 0 ? "2" : "3"} onClick={()=>openProject(i)}>
      <Artwork cover={cover}/>
@@ -1028,11 +1209,22 @@ export default function PlayonPage({allProjects=false}){
   <div className="lightbox-details" ref={projectDetails} tabIndex={-1}>
    <h3 className="lightbox-title"><ProjectTitle title={activeProject.title} phrases={activeProject.lightboxTitlePhrases}/></h3>
    <div className="lightbox-summary">
-    {activeProject.description.split("\n\n").map(paragraph=>{
-     const phrase=activeProject.italicPhrase;
-     const start=phrase?paragraph.indexOf(phrase):-1;
-     if(start===-1) return <p key={paragraph}>{paragraph}</p>;
-     return <p key={paragraph}>{paragraph.slice(0,start)}<em>{phrase}</em>{paragraph.slice(start+phrase.length)}</p>;
+    {activeProject.description.split("\n\n").map((paragraph,index)=>{
+     const matches=[
+      {phrase:index===0?activeProject.boldPhrase:undefined,tag:"strong"},
+      {phrase:activeProject.italicPhrase,tag:"em"},
+     ].filter(({phrase})=>phrase)
+      .map(match=>({...match,start:paragraph.indexOf(match.phrase)}))
+      .filter(({start})=>start>=0)
+      .sort((a,b)=>a.start-b.start);
+     const parts=[];
+     let offset=0;
+     for(const {phrase,tag:Emphasis,start} of matches){
+      if(start<offset) continue;
+      parts.push(paragraph.slice(offset,start),<Emphasis key={start}>{phrase}</Emphasis>);
+      offset=start+phrase.length;
+     }
+     return <p key={paragraph}>{parts}{paragraph.slice(offset)}</p>;
     })}
    </div>
    <dl className="lightbox-metadata">
