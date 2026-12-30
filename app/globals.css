@@ -41,7 +41,6 @@
  --footer-foreground:var(--foreground);
 }
 @theme inline{
- --color-card:var(--card);
  --color-secondary:var(--secondary);
 }
 html{
@@ -300,8 +299,12 @@ h1{font-size:min(7.35vw,125px);margin:30px 0 0}
  width:min(100%,calc(min(90%,clamp(104px,14.4vw,176px)) * var(--client-logo-scale)),calc(var(--client-logo-height) * var(--client-logo-ratio)));
  height:auto;
  aspect-ratio:var(--client-logo-ratio);
- filter:grayscale(1) contrast(.4) sepia(1) saturate(4.9) hue-rotate(10deg) brightness(1.05);
+ filter:grayscale(1) brightness(var(--client-logo-brightness,1)) contrast(.4) sepia(1) saturate(4.9) hue-rotate(10deg) brightness(1.05);
  transition:filter .22s;
+}
+.project-ticker .client-logo-mataya{
+ /* Match the base gray of the Gojek wordmark before applying the gold filter. */
+ --client-logo-brightness:calc(69 / 255);
 }
 @media(hover:hover){
  .project-ticker img:hover{filter:none}
@@ -660,7 +663,6 @@ body:has(dialog[open]){overflow:hidden}
  .projects-page h1{font-size:clamp(36px,8vw,54px);margin-block:16px 24px}
  .work-more .btn{min-height:44px;padding:8px 12px;font-size:13px}
  .work-gallery-grid{gap:12px}
- .work-gallery-selected > .work-project:nth-child(n+4){display:none}
  .work-heading{margin-block:16px 24px}
  .work-heading .work-more{display:none}
  .work-more-mobile{display:flex;margin-top:24px}
