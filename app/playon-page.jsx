@@ -315,7 +315,7 @@ const services = [
 const projects = [
   {
     title: "9Comm - Migunani Tumraping Liyan",
-    allProjectsPosition: 4,
+    allProjectsPosition: 23,
     client: "PT Sembilan Komunikasi Utama",
     year: 2014,
     services: ["Visual Identity"],
@@ -325,7 +325,7 @@ const projects = [
     gallery: [
       {src:nineCommVision.src,alt:"9COMM vision and mission spread with orange patterns and four elemental icons"},
       {src:nineCommOverview.src,alt:"9COMM company overview and core values spread with a typographic illustration"},
-      {src:nineCommServices.src,alt:"9COMM strategic communications and public affairs spread with patterned numerals"},
+      {src:nineCommServices.src,alt:"9COMM strategic communications and public affairs spread with patterned numerals",hideTopSeam:true},
       {src:nineCommContact.src,alt:"9COMM media advocacy and stakeholders’ insight spread with a team photo"},
     ],
   },
@@ -397,6 +397,7 @@ const projects = [
   },
   {
     title: "Mataya - We Craft Communications that Matter",
+    allProjectsPosition: 4,
     client: "PT Mataya Darma Mitra",
     year: 2019,
     services: ["Visual Identity"],
@@ -769,6 +770,7 @@ export default function PlayonPage({allProjects=false}){
  const [menu,setMenu]=useState(false),[active,setActive]=useState(0);
  const activeSection=useActiveSection("main > section[id], footer[id]",allProjects?"#work":"",!allProjects);
  const [openService,setOpenService]=useState(null);
+ const [workCardNumber,setWorkCardNumber]=useState(1);
  const [slidePosition,setSlidePosition]=useState(0);
  const [showScrollHint,setShowScrollHint]=useState(false);
  const dialog=useRef(null);
@@ -783,6 +785,14 @@ export default function PlayonPage({allProjects=false}){
  const galleryImages=activeProject.gallery??[];
  const slideCount=galleryImages.length+1;
  const activeSlide=(slidePosition+slideCount)%slideCount;
+ const updateWorkCardNumber=({currentTarget:gallery})=>{
+   const [firstCard,secondCard]=gallery.children;
+   if(!secondCard) return;
+   const cardStep=secondCard.offsetLeft-firstCard.offsetLeft;
+   if(cardStep<=0) return;
+   const position=Math.round(gallery.scrollLeft/cardStep)+1;
+   setWorkCardNumber(Math.max(1,Math.min(visibleProjects.length,position)));
+ };
  useScrollReveal();
  useLayoutEffect(()=>{
    const ticker=clientTicker.current;
@@ -991,7 +1001,7 @@ export default function PlayonPage({allProjects=false}){
     {allProjects?<h1>What we've done</h1>:<h2>Explore our work</h2>}
     <div className="work-more">{workLink}</div>
    </div>
-   <div className="grid md:grid-cols-2 gap-4 work-gallery-grid">{visibleProjects.map((i,position)=>{
+   <div className="grid md:grid-cols-2 gap-4 work-gallery-grid" onScroll={updateWorkCardNumber}>{visibleProjects.map((i,position)=>{
     const {title,cardTitlePhrases,cover,services,description}=projects[i];
     return <button key={title} className="work-project text-left" aria-label={`${title} ${services.join(" · ")}`} data-reveal={position % 2 === 0 ? "2" : "3"} onClick={()=>openProject(i)}>
      <Artwork cover={cover}/>
@@ -1004,7 +1014,10 @@ export default function PlayonPage({allProjects=false}){
      </div>
     </button>;
    })}</div>
-   <div className="work-more work-more-mobile" data-reveal="2">{workLink}</div>
+   <div className="work-gallery-footer" data-reveal="2">
+    <div className="work-more">{workLink}</div>
+    <output className="work-gallery-position" aria-label="Project position">{workCardNumber} / {visibleProjects.length}</output>
+   </div>
   </section>
   {!allProjects && <>
   <section id="services" className="blockSection bg-secondary" tabIndex={-1}>
@@ -1039,7 +1052,7 @@ export default function PlayonPage({allProjects=false}){
    <li><a href="https://www.google.com/maps/search/?api=1&query=Jakarta%2C%20Indonesia"><MapPin size={20} aria-hidden="true"/>Jakarta, Indonesia</a></li>
    <li><a href="https://wa.me/6281807578063"><MessageCircle size={20} aria-hidden="true"/>+62 81807578063</a></li>
    <li><a href="mailto:playon.studio@gmail.com"><Mail size={20} aria-hidden="true"/>playon.studio@gmail.com</a></li>
-   <li><Link href="/brand-kit"><Cog size={20} aria-hidden="true"/>Brand Kit</Link></li>
+   <li><Link href="/brand"><Cog size={20} aria-hidden="true"/>Brand guidelines</Link></li>
   </ul>
   {backToTop}
   </div>
@@ -1067,7 +1080,7 @@ export default function PlayonPage({allProjects=false}){
    <div className="lightbox-track" style={{transform:`translateX(${-(slidePosition+(slideCount>1?1:0))*100}%)`}} onTransitionEnd={settleWrappedSlide}>
     {slideCount>1 && <div className="lightbox-slide" aria-hidden="true"><img src={galleryImages.at(-1).src} alt=""/></div>}
     <div className="lightbox-slide" aria-hidden={activeSlide!==0} role="img" aria-label={`${activeProject.title} project artwork`}><Artwork cover={activeProject.cover}/></div>
-    {galleryImages.map(({src,alt},i)=><div className="lightbox-slide" key={src} aria-hidden={activeSlide!==i+1}><img src={src} alt={alt}/></div>)}
+    {galleryImages.map(({src,alt,hideTopSeam},i)=><div className="lightbox-slide" key={src} aria-hidden={activeSlide!==i+1} data-hide-top-seam={hideTopSeam || undefined}><img src={src} alt={alt}/></div>)}
     {slideCount>1 && <div className="lightbox-slide" aria-hidden="true"><Artwork cover={activeProject.cover}/></div>}
    </div>
    {slideCount>1 && <>

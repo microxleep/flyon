@@ -12,7 +12,7 @@
 
 .headerInner,
 .main {
-  width: var(--header-content-width);
+  width: calc(100% - var(--section-gutter) * 2);
   margin-inline: auto;
 }
 
@@ -91,6 +91,7 @@
 
 .intro h1 {
   margin: .24em 0 .25em;
+  margin-inline-start: -.07em;
   font-size: clamp(54px, 7.7vw, 112px);
   line-height: .98;
 }
@@ -165,9 +166,9 @@
 }
 
 .section {
-  margin-top: clamp(52px, 7.5vw, 108px);
-  padding-top: clamp(22px, 3vw, 42px);
-  border-top: 1px solid var(--kit-line);
+  margin-top: 50px;
+  padding-top: 50px;
+  border-top: 1px solid var(--section-divider-color);
 }
 
 .section h2 {
@@ -219,7 +220,6 @@
 .typeSample {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
   gap: 24px;
   padding: clamp(20px, 3.2vw, 42px);
   background: var(--kit-surface);
@@ -255,7 +255,6 @@
 }
 
 @media (max-width: 620px) {
-  .headerInner, .main { width: 90%; }
   .hero, .logoGrid, .typeGrid, .usage { grid-template-columns: minmax(0, 1fr); }
   .heroMark { min-height: 230px; border-top: 1px solid var(--kit-line); }
   .heroMark img { width: min(58%, 220px); }
