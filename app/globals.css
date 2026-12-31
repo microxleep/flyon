@@ -13,13 +13,13 @@
  --secondary:var(--palette-white);
  --secondary-foreground:var(--palette-ink);
  --border:var(--palette-white);
+ --section-divider-color:color-mix(in srgb,var(--foreground) 16%,var(--background));
  --action:var(--primary);
  --action-text:var(--foreground);
  --focus-ring:var(--foreground);
  --radius:0.5rem;
  --card-radius:14px;
  --section-gutter:7%;
- --header-content-width:min(86%,1240px);
  --section-gap-half:75px;
  --nav-height:68px;
  --nav-button-height:38px;
@@ -76,7 +76,7 @@ body{font-family:"Plus Jakarta Sans Variable",Arial,sans-serif;background:var(--
 :focus-visible{outline:2px solid var(--focus-ring);outline-offset:4px}
 button,summary{cursor:pointer}
 header,nav,.btn,.logo,.badge,.ticker,.ticker div,.ticker span,.hero{display:flex;align-items:center}
-header{position:fixed;top:0;width:100%;height:var(--nav-height);padding-inline:var(--section-gutter) calc((100% - var(--header-content-width)) / 2);justify-content:space-between;z-index:5;background:color-mix(in oklab,var(--background) 85%,transparent);backdrop-filter:blur(10px)}
+header{position:fixed;top:0;width:100%;height:var(--nav-height);padding-inline:var(--section-gutter);justify-content:space-between;z-index:5;background:color-mix(in oklab,var(--background) 85%,transparent);backdrop-filter:blur(10px)}
 .logo{
  --logo-height:60px;
  height:var(--logo-height);
@@ -319,7 +319,7 @@ h1{font-size:min(7.35vw,125px);margin:30px 0 0}
  .project-ticker>div[aria-hidden="true"]{display:none}
 }
 @keyframes roll{to{transform:translateX(-100%)}}
-.blockSection{padding:clamp(70px,8vw,150px) 7%}
+.blockSection{padding:clamp(70px,8vw,150px) var(--section-gutter)}
 main > #work,
 #services,
 #about{padding-block-end:var(--section-gap-half)}
@@ -335,7 +335,7 @@ h2{font-size:clamp(44px,6.3vw,106px);margin:25px 0 55px}
 .work-heading :is(h1,h2){margin:0}
 .work-more{display:flex;justify-content:flex-start;flex-shrink:0}
 .work-heading .work-more{margin-block-end:4px}
-.work-more-mobile{display:none}
+.work-gallery-footer{display:none}
 .work-more .btn{height:auto;gap:8px}
 .work-more svg{width:16px;height:16px}
 .projects-page{padding-top:var(--nav-height)}
@@ -536,10 +536,7 @@ footer :focus-visible{outline-color:var(--focus-ring)}
  align-items:center;
  gap:8px 24px;
  margin-block-start:clamp(40px,6vw,88px);
- --footer-divider:color-mix(in srgb,var(--footer-foreground) 18%,transparent);
- --footer-divider-fade:clamp(24px,8%,96px);
- border-block-start:1px solid transparent;
- background:linear-gradient(to right,transparent,var(--footer-divider) var(--footer-divider-fade),var(--footer-divider) calc(100% - var(--footer-divider-fade)),transparent) top / 100% 1px no-repeat border-box;
+ border-block-start:1px solid var(--section-divider-color);
  font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;
  font-size:11px;
  line-height:1.5;
@@ -589,6 +586,16 @@ dialog article{position:relative}
 dialog:not([data-visible="true"]) .lightbox-track{transition:none}
 .lightbox-slide{flex:0 0 100%;min-width:0;height:100%;overflow:hidden}
 .lightbox-slide>img{display:block;width:100%;height:100%;object-fit:contain;object-position:center}
+.lightbox-slide[data-hide-top-seam]{position:relative}
+/* The 9Comm spread has a one-pixel black row at y=235 in its 2040px export. */
+.lightbox-slide[data-hide-top-seam]::after{
+ content:"";
+ position:absolute;
+ inset:calc(100% * 235.5 / 2040 - 0.75px) 0 auto;
+ height:1.5px;
+ background:var(--palette-white);
+ pointer-events:none;
+}
 .lightbox-slide .art{width:100%;height:100%;aspect-ratio:auto;border-radius:0}
 .lightbox-nav{position:absolute;top:50%;transform:translateY(-50%);display:grid;place-items:center;border-radius:50%;z-index:1}
 .lightbox-close,.lightbox-nav{width:30px;height:30px}
@@ -607,7 +614,7 @@ dialog :is(.lightbox-close,.lightbox-nav,.lightbox-count){
  transition:translate var(--lightbox-duration) ease,opacity .25s,background-color .25s;
 }
 dialog :is(.lightbox-close,.lightbox-nav){pointer-events:var(--control-pointer,auto)}
-@media(hover:hover) and (pointer:fine){
+@media(min-width:768px) and (hover:hover) and (pointer:fine){
  dialog[data-visible="true"]{--control-hidden:1;--control-pointer:none}
  dialog[data-visible="true"][data-gallery-hover-ready]:not([data-details-view]):has(.lightbox-gallery:hover,.lightbox-close:hover),
  dialog[data-visible="true"] :is(.lightbox-close,.lightbox-nav):focus-visible{
@@ -636,10 +643,36 @@ body:has(dialog[open]){overflow:hidden}
   align-items:flex-start;
  }
 }
+@media(width < 768px){
+ .work-gallery-grid{
+  grid-auto-flow:column;
+  grid-auto-columns:88%;
+  overflow-x:auto;
+  overscroll-behavior-x:contain;
+  scroll-snap-type:x mandatory;
+  scrollbar-width:none;
+ }
+ .work-gallery-grid .work-project{scroll-snap-align:start}
+ .work-gallery-grid .work-project:focus-visible{outline-offset:-4px}
+ .work-gallery-grid .work-project[data-reveal-state]{animation:none;opacity:1;transform:none;filter:none}
+ .work-heading .work-more{display:none}
+ .work-gallery-footer{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-block-start:24px;
+ }
+ .work-gallery-position{
+  color:var(--secondary-foreground);
+  font-size:13px;
+  font-weight:600;
+  font-variant-numeric:tabular-nums;
+ }
+}
 @media(max-width:767px){
  :root{--nav-height:64px;--nav-button-height:44px;--section-gutter:clamp(18px,5.5vw,36px);--section-gap-half:clamp(46px,9vw,64px)}
  .logo{--logo-height:52px}
- header{padding-inline:var(--section-gutter)}
  header .logo{height:32px}
  nav{display:none;inset:100% var(--section-gutter) auto auto;transform:none;min-width:150px;background:color-mix(in oklab,var(--background) 93%,transparent);backdrop-filter:blur(10px);padding:8px;border:1px solid color-mix(in oklab,var(--foreground) 15%,transparent);border-radius:12px;max-height:calc(100dvh - var(--nav-height));overflow-y:auto}
  nav.open{display:flex;flex-direction:column;align-items:stretch;gap:0}
@@ -664,8 +697,6 @@ body:has(dialog[open]){overflow:hidden}
  .work-more .btn{min-height:44px;padding:8px 12px;font-size:13px}
  .work-gallery-grid{gap:12px}
  .work-heading{margin-block:16px 24px}
- .work-heading .work-more{display:none}
- .work-more-mobile{display:flex;margin-top:24px}
  .service-trigger{padding-block:16px}
  .service-title{font-size:21px}
  .service-panel p{font-size:16px;padding-bottom:20px}

@@ -5,7 +5,7 @@ import BrandKitNav from "./section-nav";
 import styles from "./page.module.css";
 
 export const metadata = {
-  title: "Brand Kit | Playon",
+  title: "Brand | Playon",
   description: "Download Playon’s logos and find guidelines for using the studio’s visual identity.",
 };
 
@@ -52,7 +52,7 @@ export default function BrandKitPage() {
             <h1 id="brand-title">Brand Kit<span>.</span></h1>
             <p className={styles.description}>Playon is a creative design studio in Jakarta. Our identity takes its cue from the way we work, using simple forms and bold contrasts with room to play.</p>
             <a className={styles.download} href="/brand-kit/playon-brand-kit.zip" download>
-              Download brand kit <Download size={18} aria-hidden="true"/>
+              Download brand kit <Download size={18} strokeWidth={2.5} aria-hidden="true"/>
             </a>
             <small>ZIP includes SVG, transparent PNG, and usage notes.</small>
           </div>
@@ -82,7 +82,7 @@ export default function BrandKitPage() {
                     <div className={styles.formats}>
                       {["svg", "png"].map(format => (
                         <a key={format} className="btn btn-dark" href={`${asset}.${format}`} download aria-label={`Download ${file} logo as ${format.toUpperCase()}`}>
-                          {format.toUpperCase()}<Download size={15} aria-hidden="true"/>
+                          {format.toUpperCase()}<Download size={15} strokeWidth={2.5} aria-hidden="true"/>
                         </a>
                       ))}
                     </div>
@@ -128,7 +128,7 @@ export default function BrandKitPage() {
           <div className={styles.usage}>
             <div>
               <h2 id="usage-title">Usage</h2>
-              <a className={styles.contact} href="mailto:playon.studio@gmail.com">Ask about brand usage <ArrowUpRight size={16} aria-hidden="true"/></a>
+              <a className={styles.contact} href="mailto:playon.studio@gmail.com">Ask about brand usage <ArrowUpRight size={16} strokeWidth={2.5} aria-hidden="true"/></a>
             </div>
             <ul>
               <li>Keep clear space around the logo so it stands apart from text and imagery.</li>
